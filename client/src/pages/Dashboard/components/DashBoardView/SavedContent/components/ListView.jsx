@@ -10,7 +10,7 @@ export const ListView = ({ listItems }) => {
          listItems.map((item) => {
           return (
             <SavedItemsCard
-              key={item._id}
+              id={item._id}
               model={item.model}
               colorway={item.colorway}
               year={item.year}

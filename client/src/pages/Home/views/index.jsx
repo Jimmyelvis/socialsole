@@ -3,12 +3,14 @@ import { FeaturedArticles } from "../components/FeaturedArticles";
 import { Latestnews } from "../components/Latestnews";
 import { connect } from "react-redux";
 import { getArticles } from "actions/articleActions";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 const Home_page = ({
   getArticles,
   article: { articles, loading },
 }) => {
 
+  useDocumentTitle("Welcome To Social Sole");
  
 
   useEffect(() => {

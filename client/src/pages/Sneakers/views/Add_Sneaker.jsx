@@ -8,6 +8,8 @@ import { Widgetsetting } from "components/common/Cloudinary";
 import ReactQuill from "react-quill";
 import { Form } from "../components/Form";
 import "react-quill/dist/quill.snow.css";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 export const AddSneaker = ({ getCurrentProfile, addSneaker, auth, profile: { profile } }) => {
   const navigate = useNavigate();
@@ -26,6 +28,8 @@ export const AddSneaker = ({ getCurrentProfile, addSneaker, auth, profile: { pro
   });
 
   const { mainimage, model, text, tags, year, avatar, colorway, subimage_1, subimage_2, subimage_3, subimage_4 } = values;
+
+  useDocumentTitle("Add a Sneaker From Your Collection");
 
   useEffect(() => {
     getCurrentProfile();

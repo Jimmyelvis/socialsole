@@ -5,11 +5,14 @@ import { Featured } from "./Components/Featured";
 import { NewReleases } from "./Components/NewReleases";
 import { Editorials } from "./Components/Editorials";
 import { MostPopular } from "./Components/MostPopular";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 const Articles_Home = ({ getArticles, article : {
   articles,
   loading
 } }) => {
+
+  useDocumentTitle("Articles On Social Sole");
 
 
   useEffect(() => {

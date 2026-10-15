@@ -13,6 +13,7 @@ const articles = require('./routes/api/articles');
 const search = require('./routes/api/search');
 const admin = require('./routes/api/admin');
 const features = require('./routes/api/features');
+const settings = require('./routes/api/settings'); 
 
 
 
@@ -51,6 +52,7 @@ app.use('/api/articles', articles);
 app.use('/api/search', search);
 app.use('/api/admin', admin);
 app.use('/api/features', features);
+app.use('/api/settings', settings);
 
 
 // Server static assets if in production
@@ -64,7 +66,7 @@ if (process.env.NODE_ENV === 'production') {
 
 }
 
-const port = process.env.PORT || 6000;
+const port = process.env.PORT || 6001;
 
 app.listen(port, () => console.log(`Server running on port ${port}`));
 

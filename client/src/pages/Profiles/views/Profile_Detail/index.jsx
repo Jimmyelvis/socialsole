@@ -9,9 +9,12 @@ import ProfileFriends from "./components/ProfileFriends";
 import Spinner from "components/common/Spinner";
 import { getProfileByHandle } from "actions/profileActions";
 import { Tabs } from "components/ui/Layout/Tabs/Tabs";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 const Profile = ({ profile: { profile, loading, displayedProfile }, auth, getProfileByHandle }) => {
   const { handle } = useParams();
+
+  useDocumentTitle(displayedProfile?.user?.name);
 
   useEffect(() => {
     if (handle) {

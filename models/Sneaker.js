@@ -43,6 +43,9 @@ const SneakerSchema = new Schema({
     type: [String],
     required: true
   },
+  extraimages: {
+    type: [String]
+  },
   likes: [
     {
       user: {

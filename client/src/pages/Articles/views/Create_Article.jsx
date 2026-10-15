@@ -6,6 +6,7 @@ import { getCurrentProfile } from "actions/profileActions";
 import "react-quill/dist/quill.snow.css";
 import { Widgetsetting } from "components/common/Cloudinary";
 import { Form } from "../components/Form";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 const CreateArticle = ({
   article: { article, loading },
@@ -31,6 +32,8 @@ const CreateArticle = ({
     sizes: "",
     releaseDate: "",
   });
+
+  useDocumentTitle("Create Article");
 
   const {
     fullheaderimage,

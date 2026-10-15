@@ -6,6 +6,8 @@ import { getPosts } from "actions/postActions";
 import { All } from "./views/All";
 import { Trending } from "./views/Trending";
 import { Panel } from "components/ui/Panel";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 
 const Posts = ({ post, getPosts, 
@@ -19,7 +21,7 @@ const Posts = ({ post, getPosts,
     getPosts();
   }, [getPosts]);
 
-  
+  useDocumentTitle("Posts On Social Sole");
 
    return (
      <div className="communityposts">

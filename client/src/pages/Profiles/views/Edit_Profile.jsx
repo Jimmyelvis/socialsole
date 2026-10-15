@@ -7,6 +7,8 @@ import "react-quill/dist/quill.snow.css";
 import { Widgetsetting } from "components/common/Cloudinary";
 import { Form } from "../components/Form";
 import isEmpty from "validation/is-empty";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 const EditProfile = ({ getCurrentProfile, createProfile, profile: { profile, loading } }) => {
   const navigate = useNavigate();
@@ -26,6 +28,8 @@ const EditProfile = ({ getCurrentProfile, createProfile, profile: { profile, loa
   const [displaySocialInputs, setDisplaySocialInputs] = useState(false);
 
   const { handle, location, favsneaker, profilephoto, avatar, bio, twitter, facebook, youtube, instagram } = values;
+
+  useDocumentTitle("Edit Your Profile");
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -125,9 +129,7 @@ const EditProfile = ({ getCurrentProfile, createProfile, profile: { profile, loa
     );
   }
 
-  console.log('====================================');
-  console.log('location', location);
-  console.log('====================================');
+
 
   return (
     <React.Fragment>
@@ -142,7 +144,7 @@ const EditProfile = ({ getCurrentProfile, createProfile, profile: { profile, loa
         profilephoto={profilephoto}
         bio={bio}
         displaySocialInputs={displaySocialInputs}
-        setDisplaySocialInputs={setDisplaySocialInputs}
+        setDisplaySocialInputs={ setDisplaySocialInputs}
         socialInputs={socialInputs}
         twitter={twitter}
         facebook={facebook}

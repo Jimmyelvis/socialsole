@@ -11,6 +11,8 @@ import { Tags } from "components/features/tags";
 import { Panel } from "components/ui/Panel";
 import { Avatar } from "components/ui/avatar";
 import parse from 'html-react-parser';
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 
 
@@ -26,6 +28,8 @@ import parse from 'html-react-parser';
 */
 
 const SneakerItem = ({ sneaker, showActions, auth, deleteSneaker, addLike, removeLike }) => {
+
+  useDocumentTitle(sneaker?.model + " " + sneaker?.colorway);
 
   const findUserLike = (likes) => {
     if (likes.filter((like) => like.user === auth.user.id).length > 0) {

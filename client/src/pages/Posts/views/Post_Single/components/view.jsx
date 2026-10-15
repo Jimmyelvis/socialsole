@@ -16,6 +16,8 @@ import Modal from "components/ui/Modal";
 import CommentPanel from "components/ui/Comments/CommentPanel";
 import { deleteComment  } from "actions/postActions";
 import { addComment } from "actions/postActions";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 
 
@@ -26,6 +28,9 @@ export const PostItem = ({ post, showActions, auth, deletePost,
 
   /* Variables */
   const { isAuthenticated, user } = auth;
+
+  /* Hooks */
+  useDocumentTitle(post?.headline);
 
   const { isModalOpen, openModal, openOverlay, isOverlayOpen, closeModal } = useModal();
 

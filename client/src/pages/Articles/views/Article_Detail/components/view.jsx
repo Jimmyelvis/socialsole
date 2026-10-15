@@ -29,6 +29,8 @@ import { deletePost, addLike, removeLike } from "actions/articleActions";
 import { SaveOptions } from "components/ui/cards/components/SaveOptions";
 import { useRef } from "react";
 import { useSaveOptions } from "context/saveOptions";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 
 
@@ -50,7 +52,7 @@ const ArticleItem = ({
   const { openMenu } = useSaveOptions();
 
 
-  
+  useDocumentTitle(article?.headline);
    
 
   /**

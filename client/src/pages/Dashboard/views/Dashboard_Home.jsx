@@ -6,11 +6,14 @@ import { Dashboardtabs } from "../components/Tabs2";
 import { DashboardHeader } from "../components/DashboardHeader";
 import { DashboardView } from "../components/DashBoardView";
 import Spinner from "components/common/Spinner";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 const Dashboard = ({ getCurrentProfile, deleteAccount, getFriends, auth, profile: { profile, loading, friends } }) => {
   /* State Variables */
   const [currentView, setCurrentView] = useState("timeline");
   const { user } = auth;
+
+  useDocumentTitle("Your Dashboard");
 
   useEffect(() => {
     getCurrentProfile();

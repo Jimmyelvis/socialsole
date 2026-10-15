@@ -9,6 +9,8 @@ import { Panel } from "components/ui/Panel";
 import { All } from "./views/All";
 import { Trending } from "./views/Trending";
 import { Link } from "react-router-dom";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 const Sneakers = ({ sneaker, getSneakers, profile: { profile, loading } }) => {
 
@@ -17,6 +19,8 @@ const Sneakers = ({ sneaker, getSneakers, profile: { profile, loading } }) => {
   useEffect(() => {
     getSneakers();
   }, [getSneakers]);
+
+  useDocumentTitle("Sneakers From the Community");
 
   const getFeatured = () => {
     let featured = sneaker.sneakers.filter((sneaker) => sneaker.featured > 0).sort((a, b) => {

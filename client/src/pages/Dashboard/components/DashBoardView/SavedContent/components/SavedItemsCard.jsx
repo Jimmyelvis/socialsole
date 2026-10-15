@@ -5,9 +5,10 @@ import { CardPicOverlay } from 'components/ui/cards/CardPicOverlay'
 import { SneakerCard } from 'components/ui/cards/SneakerCard'
 import { ArticleCard } from 'components/ui/cards/ArticleCard'
 import parse from 'html-react-parser';
+import { Link } from 'react-router-dom'
 
 export const SavedItemsCard = ({
-  _id, type, headerimage, mainimage, text, model,
+  id, type, headerimage, mainimage, text, model,
   colorway, year, date, user, headline, fullheaderimage
 }) => {
 
@@ -39,7 +40,9 @@ export const SavedItemsCard = ({
 
             <div className="post">
               <div className="header-image">
-                <img src={headerimage} alt="" />
+                <Link to={`/post/${id}`}>
+                  <img src={headerimage} alt="" />
+                </Link>
               </div>
 
               <div className='text'>
@@ -65,6 +68,7 @@ export const SavedItemsCard = ({
               colorway={colorway} 
               model={model} 
               author={false} 
+              contentId={id}
             />
           </div>
         </>
@@ -82,6 +86,7 @@ export const SavedItemsCard = ({
           headline={headline}
           author={false}
           excerpt={text}
+          contentId={id}
         />
       </div>
        

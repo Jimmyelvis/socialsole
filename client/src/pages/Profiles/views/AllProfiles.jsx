@@ -4,6 +4,7 @@ import Spinner from "components/common/Spinner";
 import Card from "components/ui/cards/Card";
 import { getProfiles } from "actions/profileActions";
 import { ProfileCard } from "components/ui/cards/ProfileCard";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 
 
@@ -15,6 +16,8 @@ import { ProfileCard } from "components/ui/cards/ProfileCard";
 const Profiles = ({ getProfiles, profile }) => {
 
     const [search, setSearch] = useState("");
+
+    useDocumentTitle("Profiles From The Community");
 
     /*
     This function is called when an onchange event occurs when the user

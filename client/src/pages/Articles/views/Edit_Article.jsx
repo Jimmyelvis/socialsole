@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { connect } from "react-redux";
-import { useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { editArticle, getCurrentArticle } from "actions/articleActions";
 import { getCurrentProfile } from "actions/profileActions";
 import "react-quill/dist/quill.snow.css";
@@ -41,8 +41,13 @@ const ArticleEdit = ({
     tags,
   } = values;
 
+  const { id } = useParams();
+
   useEffect(() => {
-    getCurrentArticle(match.params.id);
+
+    if (id) {
+      getCurrentArticle(id);
+    }
 
     setValues({
       fullheaderimage: !isEmpty(article.fullheaderimage)

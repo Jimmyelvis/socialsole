@@ -9,6 +9,8 @@ import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { Widgetsetting } from "components/common/Cloudinary";
 import { Form } from "../components/Form";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
+
 
 /*
   Component for displaying and implementing the ability
@@ -31,6 +33,8 @@ const CreatePost = ({
     text: "",
     tags: "",
   });
+
+  useDocumentTitle("Create A New Post");
 
   useEffect(() => {
     getCurrentProfile();

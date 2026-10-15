@@ -3,6 +3,7 @@ import { connect } from "react-redux";
 import Card from "components/ui/cards/Card";
 import Spinner from "components/common/Spinner";
 import { getArticles } from "actions/articleActions";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 /*
   Displays a list of all the articles, each article is
@@ -11,6 +12,8 @@ import { getArticles } from "actions/articleActions";
 
 const Allarticles = ({ getArticles, article }) => {
   const [search, setSearch] = useState("");
+
+  useDocumentTitle("Articles On Social Sole");
 
   useEffect(() => {
     getArticles();

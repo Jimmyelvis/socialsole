@@ -4,9 +4,13 @@ import postbtn from "assets/img/404-posts-btn.jpg";
 import sneakerbtn from "assets/img/404-sneakers-btn.jpg";
 import articlesbtn from "assets/img/404-articles-btn.jpg";
 import {Link} from "react-router-dom";
+import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 
 export const NotFound = () => {
+
+  useDocumentTitle("404 Not Found");
+
   return (
     <div className="container not-found">
       <Panel className="not-found-panel">

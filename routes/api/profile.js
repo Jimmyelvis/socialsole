@@ -81,6 +81,64 @@ router.get("/all", (req, res) => {
     );
 });
 
+// @route   GET api/profile/featured
+// @desc    Get the featured profiles
+// @access  Public
+
+router.get("/featured", (req, res) => {
+  Profile.find({ featured: { $in: [1, 2, 3] } })
+    .sort({ featured: 1 })
+    .populate("user", ["name", "avatar"])
+    .then((profiles) => {
+      if (!profiles || profiles.length === 0) {
+        return res.status(404).json({ noprofiles: "There are no featured profiles" });
+      }
+      res.json({
+        profiles: profiles,
+        count: profiles.length,
+      });
+    })
+    .catch((err) => res.status(404).json({ noprofiles: "There are no featured profiles" }));
+});
+
+// @route   GET api/profile/featuredwithsneakers
+// @desc    Get the featured profiles that have sneakers, that include their related sneaker information by querying the Sneaker Model by using the profile handle and matching it with the sneaker's profile reference
+// @access  Public
+router.get("/featuredwithsneakers", (req, res) => {
+  Profile.find({ featured: { $in: [1, 2, 3] } })
+    .sort({ featured: 1 })
+    .populate("user", ["name", "avatar"])
+    .select("favsneaker avatar profilephoto handle user")
+    .then((profiles) => {
+      if (!profiles || profiles.length === 0) {
+        return res.status(404).json({ noprofiles: "There are no featured profiles with sneakers" });
+      }
+
+      // Query the Sneaker model for each profile to get related sneakers
+      const profileHandles = profiles.map((profile) => profile.user._id);
+      Sneaker.find({ user: { $in: profileHandles } })
+        .populate("profile", ["handle"])
+        .then((sneakers) => {
+     
+          const profilesWithSneakers = profiles.map((profile) => {
+            return {
+              ...profile.toObject(),
+              // sneakers: sneakers.filter((sneaker) => sneaker.user._id.toString() === profile.user._id.toString()),
+              sneakerCount: sneakers.filter((sneaker) => sneaker.user._id.toString() === profile.user._id.toString()).length
+            };
+          });
+
+          res.json({
+            profiles: profilesWithSneakers,
+            count: profilesWithSneakers.length,
+          });
+        })
+        .catch((err) => res.status(404).json({ noprofiles: "There are no featured profiles with sneakers" }));
+    })
+    .catch((err) => res.status(404).json({ noprofiles: "There are no featured profiles with sneakers" }));
+});
+
+
 // @route   GET api/profile/newestmembers/
 // @desc    Get the four new members who created a profile
 // @access  Public
