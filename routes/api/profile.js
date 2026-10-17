@@ -123,8 +123,7 @@ router.get("/featuredwithsneakers", (req, res) => {
           const profilesWithSneakers = profiles.map((profile) => {
             return {
               ...profile.toObject(),
-              // sneakers: sneakers.filter((sneaker) => sneaker.user._id.toString() === profile.user._id.toString()),
-              sneakerCount: sneakers.filter((sneaker) => sneaker.user._id.toString() === profile.user._id.toString()).length
+              sneakerCount: sneakers.filter((sneaker) => sneaker.user.toString() === profile.user._id.toString()).length
             };
           });
 

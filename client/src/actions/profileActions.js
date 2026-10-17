@@ -4,6 +4,7 @@ import { setAlert } from "./alert";
 import {
     GET_PROFILE,
     GET_PROFILES,
+    GET_FEATURED_PROFILES,
     PROFILE_LOADING,
     CLEAR_CURRENT_PROFILE,
     GET_ERRORS,
@@ -332,6 +333,23 @@ export const getNewestProfiles = () => dispatch => {
       dispatch({
         type: GET_PROFILES,
         payload: null
+      })
+    );
+};
+
+export const getFeaturedProfiles = () => dispatch => {
+  axios
+    .get('/api/profile/featuredwithsneakers')
+    .then(res =>
+      dispatch({
+        type: GET_FEATURED_PROFILES,
+        payload: res.data.profiles
+      })
+    )
+    .catch(() =>
+      dispatch({
+        type: GET_FEATURED_PROFILES,
+        payload: []
       })
     );
 };

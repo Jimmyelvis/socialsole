@@ -2,6 +2,7 @@ import {
   GET_PROFILE,
   PROFILE_LOADING,
   GET_PROFILES,
+  GET_FEATURED_PROFILES,
   CLEAR_CURRENT_PROFILE,
   GET_TIMELINE,
   GET_YOUR_COMMENTS,
@@ -17,6 +18,7 @@ import {
 const initialState = {
   profile: null,
   profiles: [],
+  featuredProfiles: [],
   displayedProfile: {},
   loading: false,
   timeline: [],
@@ -50,6 +52,11 @@ export default function(state = initialState, action) {
         ...state,
         profiles: action.payload,
         loading: false
+      };
+    case GET_FEATURED_PROFILES:
+      return {
+        ...state,
+        featuredProfiles: action.payload
       };
     // case SAVE_TO_LIST:
     //   return {

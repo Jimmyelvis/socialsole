@@ -7,14 +7,14 @@ import { ResultsMenu } from "./components/ResultsMenu";
 import { RenderResults } from "./components/RenderResults";
 
 const Search = ({ search, getResults, 
-  profile: { profile } 
+  profile: { profile }, incomingterm
 }) => {
 
   const refContainer = useRef(null);
   const timeoutRef = useRef(null);
 
   const [values, setValues] = useState({
-    searchTerm: "",
+    searchTerm: incomingterm || "",
     results: [],
     message: "",
   });
@@ -37,15 +37,15 @@ const Search = ({ search, getResults,
     
     if (search.results) {
       
-      setValues({
-        ...values,
+      setValues((current) => ({
+        ...current,
         results: search.results,
         message: "",
-      });
+      }));
     }
     
     
-  }, [search.results ])
+  }, [search.results, incomingterm]);
 
 
 

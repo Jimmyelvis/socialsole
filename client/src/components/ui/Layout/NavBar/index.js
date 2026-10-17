@@ -16,6 +16,8 @@ import { Login } from "components/ui/Login";
 import { Register } from "components/ui/Register";
 import { MobileMenu } from './components/MobileMenu';
 import Logo from 'assets/img/Sneaker-logo.png';
+import homeMark from 'assets/img/home-mark.svg';
+import searchIcon from 'assets/img/icons/home-search-white90.svg';
 
 const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurrentProfile, setAlert, profile: { profile, loading }, getCurrentProfile }) => {
   const [values, setvalues] = useState({
@@ -33,6 +35,7 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   const { checked, showlogin, showregister, name, email, avatar, password, password2 } = values;
   const { isModalOpen, openModal, openOverlay, isOverlayOpen, closeModal } = useModal();
   const location = useLocation();
+  const isHome = location.pathname === "/";
   
   const [scrolled, setScrolled] = useState(false);
 
@@ -95,10 +98,9 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
 
   const setNavBarClass = () => { 
 
-    // location.pathname === "/" ? "navbar" : "navbar nav-wht-bg"
-
-    if ( location.pathname === "/" ) {
-      return scrolled ? "navbar active" : "navbar"
+ 
+    if (isHome) {
+      return scrolled ? "navbar home-navbar active" : "navbar home-navbar"
     } else {
       return scrolled ? "navbar navbar-wht-bg  active" : "navbar navbar-wht-bg"
     }
@@ -114,7 +116,6 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   /* useState check previous state toggle checked */
   const changechecked = () => {
 
-    console.log("come on man work");
     setvalues((prevState) => ({
       ...values,
       checked: !prevState.checked,
@@ -337,10 +338,12 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
     </React.Fragment>
   );
 
+
+
   return (
     <div className={ setNavBarClass()}>
 
-      <img src={Logo} alt="" className="logo" />
+      <img src={Logo} alt="Social Sole" className="logo" />
 
       <MobileMenu
         authLinks={authLinks}
@@ -354,7 +357,9 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
       />
 
   
-      <ul className="authGuestlinks">{isAuthenticated ? authLinks : guestLinks}</ul>
+      <ul className={`authGuestlinks`}>
+        {isAuthenticated ? authLinks : guestLinks}
+      </ul>
 
       <Modal
         selector={"#modal"}

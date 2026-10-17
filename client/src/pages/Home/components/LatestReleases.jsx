@@ -1,90 +1,44 @@
-import React, { Component } from 'react'
+import React from 'react'
 import { Link } from "react-router-dom";
+import { Sectionheading } from 'components/ui/headers/Sectionheading';
+import bellIcon from 'assets/img/icons/icon-bell.svg';
 
 
-export const LatestReleases = () => {
+export const LatestReleases = ({ articles = [] }) => {
+  const upcoming = Array.isArray(articles)
+    ? articles
+        .filter((article) => article.releaseDate && new Date(article.releaseDate) >= new Date())
+        .sort((first, second) => new Date(first.releaseDate) - new Date(second.releaseDate))
+        .slice(0, 4)
+    : [];
 
   return (
-    <React.Fragment>
-      <div className="latest-releases">
-        <div className="secheading">
-          <h2 className="heading-2">Latest Releases</h2>
-        </div>
-
-        <div className="releases">
-
-          <div className="card-ver-trad contentbody">
-            <div className="top">
-              <img src="/assets/img/Air-Jordan-12-Indigo-Stone-Blue-130690-404.jpg" alt="..." />
-            </div>
-
-            <div className="bottom">
-              <h3 className="heading-3">Air Jordan 12 Indigo</h3>
-
-              <p>
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                Tempora nesciunt ea hic nihil.
-              </p>
-
-              <div className="btn btn-lightblue">
-                <Link to="/release/indigo">
-                  Read More
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="card-ver-trad contentbody">
-            <div className="top">
-              <img src="/assets/img/Air-Jordan-3-Denim-Fire-Red-CZ6431-100-Release-Date-Price-4.jpg" alt="..." />
-            </div>
-
-            <div className="bottom">
-              <h3 className="heading-3">Air Jordan 3 Fire Red SE</h3>
-
-              <p>
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                Tempora nesciunt ea hic nihil.
-              </p>
-
-              <div className="btn btn-lightblue">
-                <Link to="/release/firedenim">
-                  Read More
-                </Link>
-              </div>
-            </div>
-          </div>
-          
-
-          
-          <div className="card-ver-trad contentbody">
-            <div className="top">
-              <img src="/assets/img/uii8msstkmnv7m1opjxp.webp" alt="..." />
-            </div>
-
-            <div className="bottom">
-              <h3 className="heading-3">Reebok Question Mid Iverson X Harden</h3>
-
-              <p>
-                Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-                Tempora nesciunt ea hic nihil.
-              </p>
-
-              <div className="btn btn-lightblue">
-                <Link to="/release/questionmid">
-                  Read More
-                </Link>
-              </div>
-            </div>
-          </div>
-          
-
-
-        </div>
-
-
+    <section className="upcoming-releases home-section" aria-label="Upcoming Releases">
+      <div className="home-section__heading">
+        <Sectionheading heading="Upcoming Releases" />
+        <Link className="home-section__link" to="/articles">View all releases <span aria-hidden="true">→</span></Link>
       </div>
-    </React.Fragment>
+      {upcoming.length ? (
+        <ul className="upcoming-releases__list">
+          {upcoming.map((article) => (
+            <li className="release-row" key={article._id}>
+              <Link className="release-row__image" to={`/article/${article._id}`}>
+                <img src={article.articleheaderimage || article.fullheaderimage} alt="" />
+              </Link>
+              <Link className="release-row__details" to={`/article/${article._id}`}>
+                <strong>{article.headline}</strong>
+                <span>{new Date(article.releaseDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}{article.sizeRun?.length ? ` · ${article.sizeRun.join(', ')}` : ''}</span>
+              </Link>
+              <button type="button" className="release-row__reminder" disabled title="Release reminders are not available yet">
+                <img src={bellIcon} alt="" /> Remind me
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="home-empty-state">Upcoming release dates will appear here.</p>
+      )}
+    </section>
   );
 
 }

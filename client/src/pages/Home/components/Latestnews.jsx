@@ -1,54 +1,35 @@
 import { Link } from "react-router-dom";
-import { Label } from "components/ui/cards/components/Label";
 import { Sectionheading } from "components/ui/headers/Sectionheading";
 
 export const Latestnews = ({ articles }) => {
-
-
-     const getLabelSize = (index) => { 
-
-        if (index > 1) {
-          return true
-        } 
-
-      }
-
-
+  const trendingArticles = Array.isArray(articles)
+    ? articles
+        .filter((article) => article.newstype === 'news')
+        .sort((first, second) => (second.likes?.length || 0) - (first.likes?.length || 0))
+        .slice(0, 5)
+    : [];
 
   return (
-    <div className="latest-news">
-      <>
-        
-        <Sectionheading heading="Latest News" />
-
-        <div className="latest-news-grid">
-          {articles
-          .filter((article) => {
-            return article.newstype  === "news";
-          })
-          .slice(0, 5)
-          .map((article, index) => {
-            return (
-              <div className={`card-ver-overlay-notrans news-item news-item-${index}`} key={index}>
-                <Label 
-                  label="Latest News"
-                  small={getLabelSize(index)}           
-                />
-                
-                <Link to={`/article/${article._id}`}>
-                  <img className="cardbg" src={article.fullheaderimage} alt="..." />
-                  <div className="overlay"></div>
-
-                  <div className="card-content">
-                    <h3 className="heading-3">{article.headline}</h3>
-                  </div>
-                </Link>
-
-              </div>
-            );
-          })}
-        </div>
-      </>
-    </div>
+    <section className="trending-news home-section" aria-label="Trending News">
+      <div className="home-section__heading">
+        <Sectionheading heading="Trending News" />
+        <Link className="home-section__link" to="/allarticles/">View all trends <span aria-hidden="true">→</span></Link>
+      </div>
+      {trendingArticles.length ? (
+        <ol className="trending-news__list">
+          {trendingArticles.map((article, index) => (
+            <li className="trending-row" key={article._id}>
+              <span className="trending-row__rank">{index + 1}</span>
+              <Link to={`/article/${article._id}`}>{article.headline}</Link>
+              <span className="trending-row__likes" aria-label={`${article.likes?.length || 0} likes`}>
+                {article.likes?.length || 0} <span aria-hidden="true">♥</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="home-empty-state">Trending stories will appear here.</p>
+      )}
+    </section>
   );
 };
