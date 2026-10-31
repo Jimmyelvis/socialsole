@@ -99,6 +99,23 @@ export const getProfileByHandle = (handle) => dispatch => {
     );
 };
 
+export const getProfileByUserId = (userId) => dispatch => {
+  axios
+    .get(`/api/profile/user/${userId}`)
+    .then(res =>
+      dispatch({
+        type: GET_DISPLAYED_PROFILE,
+        payload: res.data
+      })
+    )
+    .catch(() =>
+      dispatch({
+        type: GET_DISPLAYED_PROFILE,
+        payload: null
+      })
+    );
+};
+
 // Get profile by handle
 export const getTimeline = (timeline) => dispatch => {
   // dispatch(setProfileLoading());

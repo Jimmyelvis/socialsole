@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.02bae200.css",
-    "main.js": "/static/js/main.ed0a8518.js",
+    "main.css": "/static/css/main.0b24177d.css",
+    "main.js": "/static/js/main.5c6b55b6.js",
     "static/media/home-join-banner.png": "/static/media/home-join-banner.77ad133746631cdbaa79.png",
     "static/media/community-posts-hero.png": "/static/media/community-posts-hero.4c3af6ecf97e40995ecd.png",
     "static/media/aj12-indigo.jpg": "/static/media/aj12-indigo.fde0187f776babf2e076.jpg",
@@ -61,11 +61,11 @@
     "static/media/icon-expand.svg": "/static/media/icon-expand.1ed8d17caab5a5ab9c22aa28a6753c80.svg",
     "static/media/extra-menu-items.svg": "/static/media/extra-menu-items.c1d342060e29442e05a74f3f2c281aeb.svg",
     "static/media/icon-blue-check.svg": "/static/media/icon-blue-check.c7825fed1978513905fa047dcd496f64.svg",
-    "main.02bae200.css.map": "/static/css/main.02bae200.css.map",
-    "main.ed0a8518.js.map": "/static/js/main.ed0a8518.js.map"
+    "main.0b24177d.css.map": "/static/css/main.0b24177d.css.map",
+    "main.5c6b55b6.js.map": "/static/js/main.5c6b55b6.js.map"
   },
   "entrypoints": [
-    "static/css/main.02bae200.css",
-    "static/js/main.ed0a8518.js"
+    "static/css/main.0b24177d.css",
+    "static/js/main.5c6b55b6.js"
   ]
 }

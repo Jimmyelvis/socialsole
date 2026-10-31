@@ -39,9 +39,10 @@ router.get("/tags/:tags", (req, res) => {
 
     array = req.params.tags.split(',')
     Post.find({tags: {$in : array }} )
+    .populate('user', ['name', 'avatar'])
     .then(posts => {
       
-      posts = posts.slice(0, 3)
+      posts = posts.slice(0, 4)
       res.json(posts)
     })
     .catch(err => res.status(404).json({ nopostsfound: "No posts found here" }));

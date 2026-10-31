@@ -256,3 +256,575 @@
  
 }
 
+.post-detail {
+  margin: 12.8rem 0 8rem;
+  row-gap: 2rem;
+  align-items: start;
+
+  .card-detail-view {
+    grid-column: col-start 1 / col-end 9;
+    padding: 4.4rem;
+    border: 1px solid #edf0f5;
+    border-radius: 1.2rem;
+    background: $white;
+    box-shadow: 0 1.4rem 3.8rem rgba(20, 72, 133, 0.08);
+
+    @include respond(bp-medium) {
+      grid-column: col-start 1 / col-end 13;
+    }
+
+    @include respond(bp-small) {
+      grid-column: full-start / full-end;
+      padding: 2.4rem;
+    }
+  }
+
+  .post-detail-heading {
+    position: relative;
+    padding-right: 5rem;
+
+    &__eyebrow {
+      display: inline-block;
+      margin-bottom: 1.2rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 0.4rem;
+      background: rgba(255, 159, 101, 0.16);
+      color: $orange;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: $midnightblue;
+      font-family: $font-display;
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1.08;
+      overflow-wrap: anywhere;
+    }
+
+    .postedit {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    @include respond(bp-small) {
+      h1 {
+        font-size: 3.2rem;
+      }
+    }
+  }
+
+  .post-author-row {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+    margin: 2.2rem 0 2.6rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid #edf0f5;
+
+    > .avatar {
+      width: 4.8rem;
+      height: 4.8rem;
+      flex: 0 0 4.8rem;
+    }
+
+    &__details {
+      min-width: 0;
+
+      h2 {
+        margin: 0 0 0.3rem;
+        color: $midnightblue;
+        font-family: $font-primary;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+        color: $maintext;
+        font-family: $font-primary;
+        font-size: 1.2rem;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-left: auto;
+
+      a:not(.post-edit-button) {
+        padding: 0.9rem 1.5rem;
+        border: 1px solid #dfe8f3;
+        border-radius: 0.6rem;
+        color: $midnightblue;
+        font-family: $font-primary;
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+    }
+
+    @include respond(bp-small) {
+      flex-wrap: wrap;
+
+      &__actions {
+        margin-left: auto;
+      }
+    }
+  }
+
+  .post-edit-button {
+    display: inline-flex;
+    width: 3.8rem;
+    height: 3.8rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dfe8f3;
+    border-radius: 0.6rem;
+    background: $white;
+  }
+
+  .post-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 62rem;
+    margin: 0 0 2.6rem;
+    border-radius: 0.8rem;
+    object-fit: cover;
+  }
+
+  .post-detail-copy {
+    color: $midnightblue;
+    font-family: $font-primary;
+    font-size: 1.5rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  .post-sneaker-preview {
+    display: grid;
+    grid-template-columns: 8.2rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.6rem;
+    margin-top: 2.8rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid #edf0f5;
+    border-radius: 0.8rem;
+    background: #f5f6f9;
+    color: inherit;
+    text-decoration: none;
+
+    &__image {
+      width: 8.2rem;
+      height: 6.2rem;
+      overflow: hidden;
+      border-radius: 0.6rem;
+      background: #e7eef8;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &__details {
+      min-width: 0;
+
+      > span {
+        color: $alternateblue;
+        font-family: $font-primary;
+        font-size: 1.1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 0.3rem 0;
+        color: $midnightblue;
+        font-family: $font-display;
+        font-size: 2.2rem;
+        font-weight: 700;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+      }
+
+      p {
+        margin: 0;
+        color: $maintext;
+        font-family: $font-primary;
+        font-size: 1.1rem;
+      }
+    }
+
+    &__link {
+      padding: 0.9rem 1.4rem;
+      border-radius: 0.6rem;
+      background: $midnightblue;
+      color: $white;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    @include respond(bp-small) {
+      grid-template-columns: 6.4rem minmax(0, 1fr);
+
+      &__image {
+        width: 6.4rem;
+      }
+
+      &__link {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  }
+
+  .post-detail-tags {
+    margin-top: 2.8rem;
+    padding-top: 2rem;
+    border-top: 1px solid #edf0f5;
+
+    .tags {
+      position: static;
+      display: block;
+      margin: 0;
+
+      ul {
+        justify-content: flex-start;
+        gap: 0.8rem;
+      }
+
+      li {
+        padding: 0.7rem 1.2rem;
+        border-radius: 2rem;
+        background: #eaf2ff;
+        color: $midnightblue;
+        font-family: $font-primary;
+        font-size: 1.2rem;
+      }
+    }
+  }
+
+  .post-detail-actions {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #edf0f5;
+
+    .actions {
+      position: static;
+      display: flex;
+      width: fit-content;
+      gap: 2rem;
+
+      .likes,
+      .commentsnumber,
+      .unlikes {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+    }
+  }
+
+  .post-detail-sidebar {
+    grid-column: col-start 10 / col-end 13;
+    display: grid;
+    gap: 1.8rem;
+    position: sticky;
+    top: 10rem;
+
+    @include respond(bp-medium) {
+      grid-column: col-start 1 / col-end 13;
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond(bp-small) {
+      grid-column: full-start / full-end;
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .author-summary,
+  .more-in-tag {
+    padding: 2.2rem;
+    border: 1px solid #edf0f5;
+    border-radius: 1.2rem;
+    background: $white;
+    box-shadow: 0 1rem 2.8rem rgba(20, 72, 133, 0.06);
+  }
+
+  .author-summary {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+
+    &__avatar {
+      width: 6.6rem;
+      height: 6.6rem;
+      margin-bottom: 0.8rem;
+
+      .avatar {
+        width: 100%;
+        height: 100%;
+      }
+    }
+
+    h2 {
+      margin: 0.4rem 0;
+      color: $midnightblue;
+      font-family: $font-display;
+      font-size: 2.2rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    p {
+      margin: 0;
+      color: $maintext;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+      line-height: 1.5;
+    }
+
+    &__stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.4rem;
+      margin: 1.6rem 0;
+
+      div {
+        display: grid;
+        gap: 0.2rem;
+      }
+
+      dd,
+      dt {
+        margin: 0;
+      }
+
+      dd {
+        color: $midnightblue;
+        font-family: $font-primary;
+        font-size: 1.5rem;
+        font-weight: 700;
+      }
+
+      dt {
+        color: $maintext;
+        font-family: $font-primary;
+        font-size: 1.1rem;
+      }
+    }
+
+    &__link {
+      display: inline-flex;
+      justify-content: center;
+      width: 100%;
+      margin-top: 1.3rem;
+      padding: 1rem;
+      border-radius: 0.6rem;
+      background: #eaf2ff;
+      color: $midnightblue;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+  }
+
+  .more-in-tag {
+    h2 {
+      margin: 0 0 0.6rem;
+      color: $midnightblue;
+      font-family: $font-display;
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    > p {
+      margin: 0 0 1.5rem;
+      color: $maintext;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+    }
+
+    &__list {
+      display: grid;
+      gap: 1rem;
+    }
+
+    &__item {
+      display: grid;
+      grid-template-columns: 7.2rem minmax(0, 1fr);
+      align-items: center;
+      gap: 1rem;
+      color: inherit;
+      text-decoration: none;
+
+      img {
+        width: 7.2rem;
+        height: 6.2rem;
+        border-radius: 0.6rem;
+        object-fit: cover;
+      }
+
+      span {
+        display: grid;
+        gap: 0.5rem;
+        min-width: 0;
+      }
+
+      strong {
+        color: $midnightblue;
+        font-family: $font-primary;
+        font-size: 1.2rem;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      small {
+        color: $maintext;
+        font-family: $font-primary;
+        font-size: 1.05rem;
+      }
+    }
+
+    &__empty {
+      margin: 1rem 0 0;
+      color: $maintext;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+    }
+  }
+
+  .related-posts-section {
+    grid-column: col-start 1 / col-end 13;
+    margin-top: 2.5rem;
+
+    @include respond(bp-small) {
+      grid-column: full-start / full-end;
+    }
+
+    &__heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 1.8rem;
+
+      h2 {
+        margin: 0;
+        color: $midnightblue;
+        font-family: $font-display;
+        font-size: 3rem;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+        color: $maintext;
+        font-family: $font-primary;
+        font-size: 1.2rem;
+        text-align: right;
+      }
+
+      strong {
+        color: $midnightblue;
+      }
+    }
+  }
+
+  .related-posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem;
+
+    @include respond(bp-medium) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include respond(bp-small) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .related-post-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #edf0f5;
+    border-radius: 0.8rem;
+    background: $white;
+    box-shadow: 0 1rem 2.8rem rgba(20, 72, 133, 0.06);
+    color: inherit;
+    text-decoration: none;
+
+    &__image {
+      aspect-ratio: 1.65;
+      overflow: hidden;
+      background: #edf3fa;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &__body {
+      padding: 1.6rem;
+    }
+
+    h3 {
+      display: -webkit-box;
+      min-height: 4.5rem;
+      margin: 0 0 1.4rem;
+      overflow: hidden;
+      color: $midnightblue;
+      font-family: $font-display;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      line-clamp: 2;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+    }
+
+    &__meta {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: $maintext;
+      font-family: $font-primary;
+      font-size: 1.05rem;
+
+      .avatar {
+        width: 2.8rem;
+        height: 2.8rem;
+        flex: 0 0 2.8rem;
+      }
+
+      span:last-child {
+        margin-left: auto;
+        text-align: right;
+      }
+    }
+  }
+}
+
