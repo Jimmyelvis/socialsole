@@ -1,8 +1,9 @@
 .btn {
+
   &,
-  &:link, 
-  &:visited{
-  
+  &:link,
+  &:visited {
+
     // text-transform: uppercase;
     text-decoration: none;
     // padding: 1.5rem 7.4rem;
@@ -18,28 +19,28 @@
     // Change for the <button> element
     border: none;
     cursor: pointer;
-  
+
   }
 
   &:active,
-  &:focus{
+  &:focus {
     outline: none;
   }
 
   &--return {
-    background: linear-gradient(to bottom, rgba(81,188,255,1) 0%, rgba(15,119,255,1) 100%);
+    background: linear-gradient(to bottom, rgba(81, 188, 255, 1) 0%, rgba(15, 119, 255, 1) 100%);
     padding: 0.7rem 3rem;
     box-shadow: 1px 2px 1px 0px rgba(0, 0, 0, 0.05);
     color: #fff;
   }
 
   &-lightblue {
-    background: linear-gradient(to bottom, rgba(170,221,255,1) 0%, rgba(50,158,230,1) 100%);
+    background: linear-gradient(to bottom, rgba(170, 221, 255, 1) 0%, rgba(50, 158, 230, 1) 100%);
     padding: 0.9rem 3rem;
     font-size: 2rem;
     letter-spacing: 1px;
-    box-shadow: 1px 1px 3px 0px rgba(0,0,0,0.07);
-    border: 2px solid #fff;
+    box-shadow: 1px 16px 40px 0px rgb(0 102 255 / 24%);
+    border: 1px solid rgb(255 255 255 / 56%);
     color: $white;
 
     a {
@@ -54,8 +55,8 @@
     padding: 0.9rem 3rem;
     font-size: 2rem;
     letter-spacing: 1px;
-    box-shadow: 1px 1px 3px 0px rgba(0,0,0,0.07);
-    border: 2px solid #fff;
+    box-shadow: 1px 16px 40px 0px rgb(50 124 210 / 33%);
+    border: 1px solid rgb(255 255 255 / 56%);
     color: $white;
 
     a {
@@ -71,5 +72,11 @@
   border-radius: 16px;
 }
 
+.home-button--blue {
+  background: linear-gradient(180deg, #99d5ff 0%, #006ff7 100%);
+  box-shadow: 0 1.6rem 3rem 4px rgb(0 102 255 / 52%);
+}
 
-
+.home-button--gold {
+  background: linear-gradient(180deg, #ffd99f 0%, #f39c19 100%);
+}

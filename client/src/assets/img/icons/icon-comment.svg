@@ -1,0 +1,47 @@
+<svg width="37" height="37" viewBox="0 0 37 37" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_2537_5536)">
+<mask id="mask0_2537_5536" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="37" height="37">
+<path d="M18.5 0C28.7173 0 37 8.28273 37 18.5C37 28.7173 28.7173 37 18.5 37C8.28273 37 0 28.7173 0 18.5C0 8.28273 8.28273 0 18.5 0Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask0_2537_5536)">
+<path d="M40.7008 -3.69995H-3.69922V40.7H40.7008V-3.69995Z" fill="url(#paint0_radial_2537_5536)"/>
+</g>
+<mask id="mask1_2537_5536" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="33" height="33">
+<path d="M2.88672 2.88501H34.1165V34.1148H2.88672V2.88501Z" fill="white"/>
+</mask>
+<g mask="url(#mask1_2537_5536)">
+<mask id="mask2_2537_5536" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="2" width="33" height="33">
+<path d="M18.4998 2.89087C27.1205 2.89087 34.1089 9.87931 34.1089 18.5C34.1089 27.1207 27.1205 34.1092 18.4998 34.1092C9.87906 34.1092 2.89062 27.1207 2.89062 18.5C2.89062 9.87931 9.87906 2.89087 18.4998 2.89087Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask2_2537_5536)">
+<path d="M2.89062 2.89087V34.1092H34.1089V2.89087H2.89062Z" fill="url(#paint1_radial_2537_5536)"/>
+</g>
+</g>
+<g filter="url(#filter0_i_2537_5536)">
+<path d="M12.3888 11.269C11.8485 11.269 11.3303 11.4837 10.9482 11.8657C10.5662 12.2478 10.3516 12.766 10.3516 13.3063V21.4551C10.3516 21.9954 10.5662 22.5136 10.9482 22.8956C11.3303 23.2777 11.8485 23.4923 12.3888 23.4923H14.9353C15.0934 23.4923 15.2494 23.5291 15.3908 23.5999C15.5323 23.6706 15.5837 23.7681 15.7502 23.8998C15.9167 24.0315 21.3855 26.4799 21.3855 26.4799C21.4804 26.6064 21.6034 26.7091 21.7449 26.7798C21.8863 26.8505 22.0423 26.8873 22.2004 26.8873C22.3585 26.8873 22.5145 26.8505 22.6559 26.7798C22.7974 26.7091 22.9204 26.6064 23.0153 26.4799L21.2507 23.8998C21.3455 23.7733 21.4686 23.6706 21.61 23.5999C21.7514 23.5291 21.9074 23.4923 22.0655 23.4923H24.6121C25.1524 23.4923 25.6705 23.2777 26.0526 22.8956C26.4346 22.5136 26.6493 21.9954 26.6493 21.4551V13.3063C26.6493 12.766 26.4346 12.2478 26.0526 11.8657C25.6705 11.4837 25.1524 11.269 24.6121 11.269H12.3888Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FEFEFE"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_i_2537_5536" x="10.3516" y="11.269" width="16.2969" height="19.6184" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="6.05"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.333333 0 0 0 0 0.635294 0 0 0 0 1 0 0 0 0.22 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_2537_5536"/>
+</filter>
+<radialGradient id="paint0_radial_2537_5536" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18.5008 18.5) rotate(90) scale(22.2)">
+<stop stop-color="#CBE0F9"/>
+<stop offset="1" stop-color="#4597FB"/>
+</radialGradient>
+<radialGradient id="paint1_radial_2537_5536" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18.4998 18.5) rotate(90) scale(15.6092)">
+<stop stop-color="#F4F8FB"/>
+<stop offset="1" stop-color="#4F9EFF"/>
+</radialGradient>
+<clipPath id="clip0_2537_5536">
+<rect width="37" height="37" fill="white"/>
+</clipPath>
+</defs>
+</svg>

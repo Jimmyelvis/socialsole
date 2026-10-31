@@ -160,13 +160,13 @@
 
   }
 
-  .secheading {
-    display: none;
+  // .secheading {
+  //   display: none;
 
-    @include respond(bp-medium) {
-      display: block;
-    }
-  }
+  //   @include respond(bp-medium) {
+  //     display: block;
+  //   }
+  // }
 }
 
 .latest-news {

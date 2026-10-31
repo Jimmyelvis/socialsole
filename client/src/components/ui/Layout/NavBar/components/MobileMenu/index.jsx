@@ -4,7 +4,7 @@ import { Avatar } from "components/ui/avatar";
 import { Panel } from "components/ui/Panel";
 import isEmpty from "validation/is-empty";
 
-export const MobileMenu = ({ isAuthenticated, checked, changechecked, authLinks, guestLinks, user, onClick, profile }) => {
+export const MobileMenu = ({ isAuthenticated, checked, changechecked, navLinks, user, onClick, profile }) => {
 
   const [showSignInOptions, setShowSignInOptions] = useState(false);
 
@@ -41,7 +41,7 @@ export const MobileMenu = ({ isAuthenticated, checked, changechecked, authLinks,
           </div>
         )}
 
-        <ul className={checked === true ? "mobileLinkshown" : "mobileLinkshide"}>{isAuthenticated ? authLinks : guestLinks}</ul>
+        <ul className={checked === true ? "mobileLinkshown" : "mobileLinkshide"}>{navLinks}</ul>
 
         {/**
          * To be able to position the signIn options dropdown

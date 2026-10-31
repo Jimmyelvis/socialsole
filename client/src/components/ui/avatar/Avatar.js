@@ -8,6 +8,7 @@ export const Avatar = ({ avatar, ...rest }) => {
     rest.className
   )
 
+
   return (
     <div {...rest} className={classes}>
       <img src={ avatar } alt="" />

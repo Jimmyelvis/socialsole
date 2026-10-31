@@ -1,21 +1,23 @@
-import React, { Component } from "react";
+import React, { useEffect, useState } from "react";
+import axios from "axios";
 import { connect } from "react-redux";
-import Related from "./RelatedSneakers";
 import { Link } from "react-router-dom";
-import { deleteSneaker, addLike, removeLike } from "actions/sneakerActions";
+import { deleteSneaker, addLike, removeLike, addComment, deleteComment } from "actions/sneakerActions";
 import { getCurrentProfile } from "actions/profileActions";
+import { getRelatedPosts } from "actions/postActions";
 import moment from "moment";
-import Icon from "components/icons/Icon";
 import { PostInfo } from "components/features/postInfo";
 import { Tags } from "components/features/tags";
 import { Panel } from "components/ui/Panel";
 import { Avatar } from "components/ui/avatar";
-import parse from 'html-react-parser';
+import parse from "html-react-parser";
 import { useDocumentTitle } from "hooks/useDocumentTitle";
-
-
-
-
+import CommentItem from "components/features/comments/CommentItem";
+import CommentForm from "components/features/comments/CommentForm";
+import checkIcon from "assets/img/icons/icon-blue-check.svg";
+import calendarIcon from "assets/img/icons/icon-calander.svg";
+import expandIcon from "assets/img/icons/icon-expand.svg";
+import tagsIcon from "assets/img/icons/icon-tags.svg";
 
 /*
   Component for displaying the sneaker detail view. It's passed in props
@@ -27,159 +29,221 @@ import { useDocumentTitle } from "hooks/useDocumentTitle";
 
 */
 
-const SneakerItem = ({ sneaker, showActions, auth, deleteSneaker, addLike, removeLike }) => {
-
+const SneakerItem = ({ sneaker, showActions, auth, profile, posts, deleteSneaker, addLike, removeLike, getRelatedPosts, addComment, deleteComment }) => {
   useDocumentTitle(sneaker?.model + " " + sneaker?.colorway);
-
-  const findUserLike = (likes) => {
-    if (likes.filter((like) => like.user === auth.user.id).length > 0) {
-      return true;
-    } else {
-      return false;
-    }
-  };
-
+  const [activeImage, setActiveImage] = useState(sneaker.mainimage);
+  const [ownerSneakers, setOwnerSneakers] = useState([]);
   const { isAuthenticated, user } = auth;
+  const currentProfile = profile?.profile;
+  const sneakerTags = sneaker.tags || [];
+  const comments = sneaker.comments || [];
+  const likes = sneaker.likes || [];
+  const galleryImages = [sneaker.mainimage, sneaker.subimage_1, sneaker.subimage_2, sneaker.subimage_3, sneaker.subimage_4, ...(sneaker.extraimages || [])].filter(Boolean);
+  const communityMembers = comments
+    .reduce((members, comment) => {
+      if (comment.avatar && !members.some((member) => member.user === comment.user)) {
+        members.push(comment);
+      }
+      return members;
+    }, [])
+    .slice(0, 4);
 
-  const tags = sneaker.tags.map((tag, index) => (
-    <div key={index} className="p-3">
-      <i className="fa fa-check" /> {tag}
-    </div>
-  ));
+  useEffect(() => {
+    setActiveImage(sneaker.mainimage);
+  }, [sneaker._id, sneaker.mainimage]);
 
-  const editbtn = (
-    <Link to={`/editsneaker/${sneaker._id}`} className="editbtn">
-      <Icon color="#AADDFF" icon="pencil1" />
-    </Link>
-  );
+  useEffect(() => {
+    if (sneakerTags.length) {
+      getRelatedPosts(sneakerTags.join(","));
+    }
+  }, [sneaker._id, sneaker.tags, getRelatedPosts]);
+
+  useEffect(() => {
+    const ownerId = sneaker.user?._id;
+    if (!ownerId) return undefined;
+
+    let cancelled = false;
+    axios
+      .get(`/api/sneakers/user/${ownerId}`)
+      .then(({ data }) => {
+        if (!cancelled) {
+          setOwnerSneakers((data || []).filter((item) => item._id !== sneaker._id).slice(0, 4));
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setOwnerSneakers([]);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [sneaker._id, sneaker.user?._id]);
+
+  const relatedPosts = (posts || []).filter((post) => post.tags?.some((tag) => sneakerTags.includes(tag))).slice(0, 3);
 
   return (
     <React.Fragment>
+      <header className="sneaker-hero">
+        <img src={activeImage || sneaker.mainimage} alt={`${sneaker.model} ${sneaker.colorway}`} />
+        <div className="sneaker-hero__shade" />
+      </header>
 
-      <div className="fullimageheader">
-        <img src={sneaker.mainimage} alt="" />
-      </div>
-
-      <Panel className="userheader" frosted>
-
-        <div className="left">
-            <Avatar avatar={sneaker.user.avatar} />
-          
+      <Panel className="sneaker-overview" frosted>
+        <div className="sneaker-overview__details">
+          <div className="sneaker-overview__title">
+            <h1 className="heading-1 title">{sneaker.model}</h1>
+            <p>{sneaker.colorway}</p>
+          </div>
+          <dl className="sneaker-specs">
+            <div className="entry">
+              <dt>
+                <img className="sneaker-spec-icon" src={checkIcon} alt="" /> Year
+              </dt>
+              <dd>{sneaker.year || "Not listed"}</dd>
+            </div>
+            <div className="entry">
+              <dt>
+                <img className="sneaker-spec-icon" src={calendarIcon} alt="" /> Added
+              </dt>
+              <dd>{moment(sneaker.date).format("MMM YYYY")}</dd>
+            </div>
+            <div className="entry">
+              <dt>
+                <img className="sneaker-spec-icon" src={tagsIcon} alt="" /> Tags</dt>
+              <dd>{sneakerTags.slice(0, 2).join(" · ") || "None"}</dd>
+            </div>
+          </dl>
         </div>
-
-        <div className="middle">
-          <h2 className="heading-2 sneaker-model">{sneaker.model}</h2>
-          <h3 className="heading-3 sneaker-colorway">{sneaker.colorway}</h3>
-          <h4 className="heading-4 sneaker-year">{sneaker.year}</h4>
-        </div>
-
-        <div className="right">
-          <h2 className="heading-2 created-by">Created By</h2>
-          <h3 className="heading-3 user-name">{sneaker.user.name}</h3>
-          <h4 className="heading-4 posted-date">Posted {moment(sneaker.date).fromNow()}</h4>
-
-          <div className="sneakeredit">{isAuthenticated && user.id === sneaker.user._id ? editbtn : ""}</div>
+        <div className="sneaker-owner">
+          <Avatar avatar={sneaker.user?.avatar} />
+          <div className="sneaker-owner__details">
+            <span>IN THE COLLECTION OF</span>
+            <h2 className="heading-2">{sneaker.user?.name || "Community member"}</h2>
+            <p>Added {moment(sneaker.date).fromNow()}</p>
+            {isAuthenticated && (user?._id || user?.id) === sneaker.user?._id && (
+              <Link to={`/editsneaker/${sneaker._id}`} className="btn btn-lightblue">
+                Edit pair
+              </Link>
+            )}
+          </div>
         </div>
       </Panel>
 
-      <div className="pictures">
-        {sneaker.subimage_1 ? (
-          <div className="imgholder">
-            <a data-fancybox="gallery" href={sneaker.subimage_1}>
-              <img src={sneaker.subimage_1} alt="" />
-            </a>
-          </div>
-        ) : (
-          ""
-        )}
-
-        {sneaker.subimage_2 ? (
-          <div className="imgholder">
-            <a data-fancybox="gallery" href={sneaker.subimage_2}>
-              <img src={sneaker.subimage_2} alt="" />
-            </a>
-          </div>
-        ) : (
-          ""
-        )}
-
-        {sneaker.subimage_3 ? (
-          <div className="imgholder">
-            <a data-fancybox="gallery" href={sneaker.subimage_3}>
-              <img src={sneaker.subimage_3} alt="" />
-            </a>
-          </div>
-        ) : (
-          ""
-        )}
-
-        {sneaker.subimage_4 ? (
-          <div className="imgholder">
-            <a data-fancybox="gallery" href={sneaker.subimage_4}>
-              <img src={sneaker.subimage_4} alt="" />
-            </a>
-          </div>
-        ) : (
-          ""
-        )}
-
-        {sneaker.subimage_5 ? (
-          <div className="imgholder">
-            <a data-fancybox="gallery" href={sneaker.subimage_5}>
-              <img src={sneaker.subimage_5} alt="" />
-            </a>
-          </div>
-        ) : (
-          ""
-        )}
-
-        {sneaker.subimage_6 ? (
-          <div className="imgholder">
-            <a data-fancybox="gallery" href={sneaker.subimage_6}>
-              <img src={sneaker.subimage_6} alt="" />
-            </a>
-          </div>
-        ) : (
-          ""
-        )}
-      </div>
-
-
-      <Panel className="sneakerinfo">
-        <div className="infoicon">
-          <Icon color="#AADDFF" icon="info" />
+      <Panel className="sneaker-community">
+        <div className="sneaker-section-heading">
+          <h2 className="heading-2">Community activity</h2>
+          <span>
+            {likes.length} likes · {comments.length} {comments.length === 1 ? "comment" : "comments"}
+          </span>
         </div>
-
-        <div id="theText" 
-          className="sneakertext" 
-        >
-          {parse(sneaker.text)}
+        <div className="sneaker-community__content">
+          <div className="sneaker-community__members">
+            <div className="sneaker-avatar-stack">
+              {communityMembers.map((member) => (
+                <Avatar key={member._id || member.user} avatar={member.avatar} />
+              ))}
+              {!communityMembers.length && <Avatar avatar={sneaker.user?.avatar} />}
+            </div>
+            <p>
+              <strong>{communityMembers.length}</strong> members joined the conversation
+              <br />
+              <strong>{likes.length}</strong> likes on this pair
+            </p>
+          </div>
+          <a className="sneaker-community__link btn btn-darkblue" href="#sneaker-comments">
+            Join the conversation
+          </a>
         </div>
+      </Panel>
 
-          <PostInfo 
-            element={sneaker} 
-            showActions={showActions} 
-            auth={auth} 
-            addLike={addLike} 
-            removeLike={removeLike} 
-            type="sneaker"
-          />
-       
+      <section className="sneaker-gallery" aria-label="Sneaker photos">
+        <div className="sneaker-gallery__main">
+          <a data-fancybox="gallery" href={activeImage || sneaker.mainimage}>
+            <img src={activeImage || sneaker.mainimage} alt={`${sneaker.model} ${sneaker.colorway}`} />
+          </a>
+          <span className="sneaker-gallery__count">
+            {Math.max(1, galleryImages.indexOf(activeImage) + 1)} / {Math.max(1, galleryImages.length)}
+          </span>
+          <a className="sneaker-gallery__expand" data-fancybox="gallery" href={activeImage || sneaker.mainimage}>
+            <img src={expandIcon} alt="" /> Expand
+          </a>
+        </div>
+        <div className="sneaker-gallery__thumbs">
+          {galleryImages
+            .filter((image) => image !== sneaker.mainimage)
+            .slice(0, 4)
+            .map((image, index) => (
+              <li key={`${image}-${index}`} className={activeImage === image ? "is-active" : ""} onClick={() => setActiveImage(image)} aria-label={`View sneaker photo ${index + 2}`}>
+                <img src={image} alt="" />
+              </li>
+            ))}
+        </div>
+      </section>
+
+      <Panel className="sneaker-story">
+        <div className="sneaker-story__heading">
+          <h2 className="heading-2">Why I Picked These Up</h2>
+          <p>{sneaker.user?.name ? `${sneaker.user.name}'s notes on this pair` : "Notes on this pair"}</p>
+        </div>
+        <div className="sneaker-story__text">{parse(sneaker.text || "")}</div>
         <Tags element={sneaker} />
+        <div className="sneaker-story__actions">
+          <PostInfo element={sneaker} showActions={showActions} auth={auth} profile={currentProfile} addLike={addLike} removeLike={removeLike} type="sneaker" />
+        </div>
       </Panel>
 
+      <Panel className="sneaker-comments" id="sneaker-comments">
+        <h2 className="heading-2">
+          {comments.length} {comments.length === 1 ? "Comment" : "Comments"}
+        </h2>
+        {isAuthenticated && currentProfile && <CommentForm elementId={sneaker._id} addComment={addComment} />}
+        <div className="sneaker-comments__list">
+          {comments.length ? (
+            comments.map((comment) => <CommentItem key={comment._id} comment={comment} elementId={sneaker._id} deleteComment={deleteComment} />)
+          ) : (
+            <p className="sneaker-comments__empty">No comments yet.</p>
+          )}
+        </div>
+      </Panel>
 
+      {relatedPosts.length > 0 && (
+        <section className="sneaker-related-posts">
+          <div className="sneaker-section-heading">
+            <h2 className="heading-2">Posts tagged {sneaker.model}</h2>
+            <span>Based on shared tags</span>
+          </div>
+          <div className="sneaker-post-grid">
+            {relatedPosts.map((post) => (
+              <Link to={`/post/${post._id}`} className="sneaker-post-card" key={post._id}>
+                <img src={post.headerimage || sneaker.mainimage} alt="" />
+                <h3 className="heading-3">{post.headline}</h3>
+                <p>
+                  {post.user?.name || "Community member"}
+                  <span>{post.likes?.length || 0} likes</span>
+                </p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* 
-            Sub component for displaying links to sneakers that are related to the
-            currently loaded posts. The related posts are determined by the tags prop
-            which is used to query the database for posts that has any of the matching
-            tags.
-          */}
-
-        <Related tags={sneaker.tags} sneakerId={sneaker} />
-     
-
+      {ownerSneakers.length > 0 && (
+        <section className="sneaker-owner-collection">
+          <div className="sneaker-section-heading">
+            <h2 className="heading-2">More from {sneaker.user?.name}'s collection</h2>
+            <span>{ownerSneakers.length} pairs</span>
+          </div>
+          <div className="sneaker-collection-grid">
+            {ownerSneakers.map((item) => (
+              <Link to={`/sneaker/${item._id}`} className="sneaker-collection-card" key={item._id}>
+                <img src={item.mainimage} alt={`${item.model} ${item.colorway}`} />
+                <h3 className="heading-3">{item.model}</h3>
+                <p>{item.colorway}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
     </React.Fragment>
   );
 };
@@ -191,6 +255,7 @@ SneakerItem.defaultProps = {
 const mapStateToProps = (state) => ({
   profile: state.profile,
   auth: state.auth,
+  posts: state.post.posts,
 });
 
-export const View = connect(mapStateToProps, { deleteSneaker, addLike, removeLike, getCurrentProfile})(SneakerItem);
+export const View = connect(mapStateToProps, { deleteSneaker, addLike, removeLike, addComment, deleteComment, getCurrentProfile, getRelatedPosts })(SneakerItem);

@@ -2,40 +2,26 @@ import React from 'react'
 import { HorizontalCard } from 'components/ui/cards/HorizontalCard'
 
 export const Editorials = ({
-  articles
+  articles = []
 }) => {
-
-  let editorials;
-
-  if (articles) {
-
-    editorials = articles
-    .filter((article) => {
-      return article.newstype === "editorial";
-    }).sort((a, b) => {
-      return new Date(b.date) - new Date(a.date);
-    }).slice(0, 4);
-
-  }
+  const editorials = articles
+    .filter((article) => article.newstype === "editorial")
+    .slice(0, 5);
 
   return (
-    
-
     <div className="editorials">
-
-{editorials.map((article, index) => {
-      return (
+      {editorials.map((article, index) => (
         <HorizontalCard
           key={article._id}
           author={article.user}
+          date={article.date}
           headline={article.headline}
-          excerpt={article.text}
           imgBg={article.fullheaderimage}
           contentId={article._id}
           index={index}
         />
-      )
-      })}
+      ))}
+      {!editorials.length && <p className="articles-empty">Editorial stories will appear here.</p>}
     </div>
   )
 }

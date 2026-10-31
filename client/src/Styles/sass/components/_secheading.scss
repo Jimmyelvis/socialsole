@@ -1,36 +1,38 @@
 .secheading {
-  text-align: center;
-  margin: 5rem auto;
+  display: block;
+  margin: 0;
+  text-align: left;
 
-  .heading-2{
+  .heading-1,
+  .heading-2,
+  .heading-3,
+  .heading-4,
+  .heading-5,
+  .heading-6 {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    font-family: 'Social Sole Condensed', $font-display, sans-serif;
+    font-size: 3rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 3.2rem;
 
-    @include respond (bp-tiny) {
-      font-size: 3.2rem;
+    &::before {
+      display: block;
+      width: 0.4rem;
+      min-height: 2.4rem;
+      margin: 0;
+      border: 0;
+      border-radius: 99rem;
+      background: $lt-orange;
+      content: '';
     }
-    
-    &::before, &::after {
-      border-top: 4px solid $ltpowderblue;
-      content: "";
-      display: inline-block;
-      height: 0.1em;
-      position: relative;
-      vertical-align: middle;
-      width: 22%;
-      margin: 0 4rem;
 
-      @include respond (bp-medium) {
-        margin: 0 4%;
-        width: 10%;
-      }
-
-
-      @include respond (bp-smallest) {
-        width: 0;
-      }
-
-      
+    &::after {
+      display: none;
     }
   }
-  
+
 
 }

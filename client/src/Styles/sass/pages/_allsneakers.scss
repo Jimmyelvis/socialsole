@@ -171,7 +171,7 @@
     }
 
     .card-OverlayType {
-      padding-bottom: 100%;
+      padding-bottom: 80%;
       position: relative;
 
       @include respond(bp-smallest) {
@@ -554,4 +554,610 @@
 
   }
 
+}
+
+.all-sneakers {
+  .fullimageheader {
+    height: 64.9rem;
+    grid-column: full-start / full-end;
+
+    .overlay {
+      background: rgba(7, 15, 34, 0.64);
+    }
+
+    img {
+      object-position: center 44%;
+    }
+
+    .header-info {
+      max-width: 92rem;
+      padding: 0 2rem;
+      margin: auto;
+      text-align: left;
+
+      .community-eyebrow {
+        margin: 0 0 2.5rem;
+        color: $lt-orange;
+        font: 2rem $font-heading;
+        letter-spacing: 0.12rem;
+        text-transform: uppercase;
+      }
+
+      .full-img-heading {
+        color: $white;
+        font-size: 8.7rem;
+
+      }
+      .highlight {
+        color: $alternateblue;
+      }
+
+      .community-hero__intro {
+        margin-top: 1.6rem;
+        color: $lt-orange;
+        font-size: 2.4rem;
+        font-weight: 700;
+      }
+    }
+  }
+
+  .community-content {
+    grid-column: full-start / full-end;
+    display: grid;
+    @include gridTempColumn;
+    row-gap: 0;
+    padding-bottom: 20rem;
+  }
+
+  .community-tabs,
+  .community-toolbar,
+  .community-categories,
+  .featured-sneakers,
+  .community-content > .all,
+  .community-content > .trending {
+    grid-column: col-start 1 / col-end 12;
+    width: min(142rem, 100%);
+    justify-self: center;
+    min-width: 0;
+  }
+
+  .community-tabs {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9.5rem;
+    margin: 3.6rem 0 3.5rem;
+
+    button {
+      min-width: 12rem;
+      min-height: 5.2rem;
+      border-radius: 0.5rem;
+      font-family: $font-display;
+    }
+  }
+
+  .community-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    min-height: 8.2rem;
+    padding: 1.8rem;
+    border: 1px solid #e9eaee;
+    border-radius: 0.8rem;
+    background: $white;
+  }
+
+  .community-search {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: min(61.6rem, 60%);
+    min-width: 20rem;
+    padding: 1rem 1.6rem;
+    border: 1px solid #e9eaee;
+    border-radius: 999px;
+    background: #f5f6f9;
+
+    img {
+      flex: 0 0 auto;
+      width: 1.6rem;
+      height: 1.6rem;
+      filter: brightness(0) saturate(100%) invert(80%) sepia(14%) saturate(833%) hue-rotate(171deg) brightness(93%);
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      color: $midnightblue;
+      background: transparent;
+      font: 1.3rem $font-primary;
+
+      &::placeholder {
+        color: #a2c8e2;
+        opacity: 1;
+      }
+    }
+  }
+
+  .community-toolbar__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .community-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid #e9eaee;
+    border-radius: 999px;
+    color: $midnightblue;
+    font-size: 1.3rem;
+    white-space: nowrap;
+
+    select {
+      max-width: 12rem;
+      border: 0;
+      color: $alternateblue;
+      background: transparent;
+      font: 1.3rem $font-display;
+      cursor: pointer;
+    }
+  }
+
+  .community-reset {
+    display: grid;
+    width: 3.6rem;
+    height: 3.6rem;
+    place-items: center;
+    border: 1px solid #e9eaee;
+    border-radius: 0.8rem;
+    background: $white;
+    cursor: pointer;
+
+    img {
+      width: 3.6rem;
+      height: 3.6rem;
+    }
+  }
+
+  .community-categories {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 5rem;
+
+    button {
+      min-height: 4.8rem;
+      padding: 1.1rem 2.9rem;
+      border: 1px solid $white;
+      border-radius: 999px;
+      color: $alternateblue;
+      background: linear-gradient(to bottom, $white, #ebf5ff);
+      font: 2rem $font-display;
+      white-space: nowrap;
+      cursor: pointer;
+
+      &.is-active {
+        border-color: #e7f1fd;
+        color: $white;
+        background: linear-gradient(to bottom, #99d5ff, #006ff7);
+      }
+    }
+  }
+
+  .featured-sneakers {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.2rem;
+    height: auto;
+    margin: 5.5rem 0 0;
+    position: relative;
+    z-index: 1;
+
+    .card-OverlayType {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 468 / 563;
+      overflow: hidden;
+      box-shadow: none;
+
+      .card-bg {
+        object-position: center;
+        transition: transform 250ms ease;
+      }
+
+      &:hover .card-bg {
+        transform: scale(1.03);
+      }
+
+      .overlay {
+        background: linear-gradient(to bottom, rgba(7, 15, 34, 0.05) 30%, rgba(7, 15, 34, 0.9) 100%);
+      }
+
+      .card-info {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 10.9%;
+
+        .card-link {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          height: 100%;
+          color: $white;
+        }
+
+        .card-label {
+          top: 0;
+          right: 0;
+          width: 39%;
+          height: 9%;
+          border-radius: 0;
+          background: rgb(233 234 238 / 79%);
+          box-shadow: none;
+          backdrop-filter: none;
+
+          .label-text {
+            color: $midnightblue;
+            font: 1.7rem $font-primary;
+            font-weight: bold;
+          }
+        }
+
+        .author-header {
+          position: static;
+          display: flex;
+          align-items: center;
+          gap: 1.2rem;
+          margin: 0 0 1.5rem;
+
+          .avatar {
+            width: 5rem;
+            height: 5rem;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+          }
+
+          .author-name {
+            color: $white;
+            font: 2.4rem $font-display;
+          }
+
+          .post-date {
+            color: $lt-orange;
+            font-size: 1.5rem;
+          }
+        }
+
+        .model {
+          margin: 0 0 0.4rem;
+          color: $white;
+          font: 4.8rem/1 $font-display;
+        }
+
+        .colorway {
+          margin: 0 0 0.3rem;
+          color: $babyblue;
+          font: 700 3.1rem/1.1 $font-primary;
+        }
+
+        .year {
+          color: $lt-orange;
+          font: 2.8rem/1 $font-display;
+        }
+      }
+    }
+  }
+
+  .community-content > .all {
+    display: grid;
+    @include gridTempColumn;
+    margin: 12.7rem 0 0;
+    padding: 0;
+
+    .sneakeritems {
+      grid-column: full-start/full-end;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-top: 0;
+      padding: 0;
+
+      > .card-OverlayType {
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 697 / 346;
+        overflow: hidden;
+        border-radius: 1.2rem;
+        box-shadow: none;
+
+        .overlay {
+          background: linear-gradient(to bottom, rgba(7, 15, 34, 0.02) 36%, rgba(7, 15, 34, 0.86) 100%);
+        }
+
+        .card-info {
+          position: absolute;
+          inset: 0;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 5.8%;
+          padding-bottom: 12%;
+
+          .icon-ellipsis {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 2.8rem;
+            height: 2.8rem;
+            fill: $white;
+          }
+
+          .author-header {
+            position: static;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin: 0 0 1.5rem;
+
+            .avatar {
+              width: 5rem;
+              height: 5rem;
+              border: 2px solid rgba(255, 255, 255, 0.8);
+            }
+
+            .author-name {
+              color: $white;
+              font: 2.4rem $font-display;
+            }
+
+            .post-date {
+              color: $lt-orange;
+              font-size: 1.5rem;
+            }
+          }
+
+          > a:not(.open-menu) {
+            color: $white;
+          }
+
+          .model {
+            margin: 0 0 0.4rem;
+            color: $white;
+            font-size: 4.8rem;
+          }
+
+          .colorway {
+            margin: 0 0 0.3rem;
+            color: $babyblue;
+            font-size: 3.1rem;
+          }
+
+          .year {
+            color: $lt-orange;
+            font-size: 2.8rem;
+          }
+
+          .card-footer {
+            right: 5.8%;
+            bottom: 3rem;
+            width: 21rem;
+
+            .item {
+              gap: 1rem;
+
+              .icon {
+                width: 3.4rem;
+                height: 3.4rem;
+                padding: 0.7rem;
+                border-radius: 50%;
+                background: $alternateblue;
+              }
+
+              .total {
+                font-size: 2rem;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .community-content > .trending {
+    display: grid;
+    @include gridTempColumn;
+    margin-top: 8rem;
+  }
+
+  .community-empty {
+    grid-column: 1 / -1;
+    padding: 4rem;
+    color: $slateblue;
+    text-align: center;
+  }
+
+  @include respond(bp-large) {
+    .fullimageheader {
+      height: 56rem;
+
+      .header-info {
+        padding: 0 8rem;
+
+        .heading-1 {
+          font-size: 7rem;
+        }
+      }
+    }
+
+    .community-content,
+    .community-content > .all,
+    .community-content > .trending {
+      grid-template-columns: [full-start] 4.5rem [center-start] repeat(12, [col-start] minmax(0, 1fr) [col-end]) [center-end] 4.5rem [full-end];
+    }
+
+    .featured-sneakers .card-OverlayType .card-info {
+      padding: 7%;
+
+      .model {
+        font-size: 3.6rem;
+      }
+
+      .colorway {
+        font-size: 2.4rem;
+      }
+    }
+  }
+
+  @include respond(bp-small) {
+    .fullimageheader {
+      height: 43rem;
+
+      .header-info {
+        padding: 0 2rem;
+
+        .community-eyebrow {
+          margin-bottom: 1.5rem;
+        }
+
+        .heading-1 {
+          font-size: 4.8rem;
+          line-height: 1.05;
+          white-space: normal;
+        }
+
+        .community-hero__intro {
+          max-width: 42rem;
+          font-size: 1.8rem;
+        }
+      }
+    }
+
+    .community-content,
+    .community-content > .all,
+    .community-content > .trending {
+      grid-template-columns: [full-start] 1rem [center-start] repeat(12, [col-start] minmax(0, 1fr) [col-end]) [center-end] 1rem [full-end];
+    }
+
+    .community-tabs {
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+
+    .community-toolbar {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .community-search {
+      width: 100%;
+    }
+
+    .community-toolbar__actions {
+      justify-content: flex-end;
+    }
+
+    .community-categories {
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      button {
+        flex: 0 0 auto;
+      }
+    }
+
+    .featured-sneakers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .card-OverlayType:last-child {
+        grid-column: 1 / -1;
+        aspect-ratio: 1.4;
+      }
+    }
+
+    .featured-sneakers .card-OverlayType .card-info {
+      .author-header .avatar {
+        width: 3.8rem;
+        height: 3.8rem;
+      }
+
+      .author-name {
+        font-size: 1.9rem;
+      }
+
+      .model {
+        font-size: 3rem;
+      }
+
+      .colorway {
+        font-size: 2.1rem;
+      }
+
+      .year {
+        font-size: 2.2rem;
+      }
+    }
+
+    .community-content > .all {
+      margin-top: 7rem;
+
+      .sneakeritems {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  @include respond(bp-tiny) {
+    .community-tabs {
+      gap: 1rem;
+
+      button {
+        min-width: 0;
+        flex: 1;
+        padding: 0.7rem 1.2rem;
+        font-size: 1.7rem;
+      }
+    }
+
+    .community-search {
+      min-width: 0;
+    }
+
+    .featured-sneakers {
+      grid-template-columns: 1fr;
+
+      .card-OverlayType,
+      .card-OverlayType:last-child {
+        grid-column: auto;
+        aspect-ratio: 1.1;
+      }
+    }
+
+    .community-content > .all .sneakeritems > .card-OverlayType .card-info {
+      .model {
+        font-size: 4rem;
+      }
+
+      .colorway {
+        font-size: 2.6rem;
+      }
+    }
+  }
 }

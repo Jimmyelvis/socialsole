@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import Spinner from "components/common/Spinner";
 import { CardPost } from "components/ui/cards/CardPost";
 import useFadeIn from "hooks/useFadin";
@@ -8,9 +8,6 @@ export const Trending = ({
   post: { posts, loading },
   profile
 }) => {
-  let mostLiked;
-  let mostCommented;
-
   const [style, isVisible , setIsVisible] = useFadeIn(2000);
 
  
@@ -19,59 +16,26 @@ export const Trending = ({
 
   }, []);
 
-  if (posts) {
-    if (posts === null || loading) {
-      <Spinner />;
-    } else {
-      mostLiked = (
-        <React.Fragment>
-          {posts
-            .sort((a, b) => b.likes.length - a.likes.length)
-            .slice(0, 5)
-            .map((post) => {
-              return (
-                <CardPost
-                  id={post._id}
-                  author={post.user}
-                  date={post.date}
-                  headline={post.headline}
-                  excerpt={post.text}
-                  likesNumber={post.likes.length}
-                  commentsNumber={post.comments.length}
-                  postImage={post.headerimage}
-                  useSavesList={profile && profile.lists}
-                  contentId={post._id}
-                />
-              );
-            })}
-        </React.Fragment>
-      );
-
-      mostCommented = (
-        <React.Fragment>
-          {posts
-            .sort((a, b) => b.comments.length - a.comments.length)
-            .slice(0, 5)
-            .map((post) => {
-              return (
-                <CardPost
-                  id={post._id}
-                  author={post.user}
-                  date={post.date}
-                  headline={post.headline}
-                  excerpt={post.text}
-                  likesNumber={post.likes.length}
-                  commentsNumber={post.comments.length}
-                  postImage={post.headerimage}
-                  useSavesList={profile && profile.lists}
-                  contentId={post._id}
-                />
-              );
-            })}
-        </React.Fragment>
-      );
-    }
-  }
+  const availablePosts = Array.isArray(posts) ? posts : [];
+  const renderPosts = (sortBy) => [...availablePosts]
+    .sort((left, right) => (right[sortBy]?.length || 0) - (left[sortBy]?.length || 0))
+    .slice(0, 5)
+    .map((item) => (
+      <CardPost
+        key={item._id}
+        id={item._id}
+        author={item.user}
+        date={item.date}
+        headline={item.headline}
+        excerpt={item.text}
+        likesNumber={item.likes?.length || 0}
+        commentsNumber={item.comments?.length || 0}
+        postImage={item.headerimage}
+        useSavesList={profile && profile.lists}
+        contentId={item._id}
+        variant="community"
+      />
+    ));
 
   return (
     <div className="trending" style={style} >
@@ -82,12 +46,12 @@ export const Trending = ({
         <div className="most-liked">
 
           <h3 className="heading-3">Most Liked</h3>
-          {mostLiked}
+          {loading ? <Spinner /> : renderPosts("likes")}
         </div>
 
         <div className="most-commented">
           <h3 className="heading-3">Most Commented</h3>
-          {mostCommented}
+          {loading ? <Spinner /> : renderPosts("comments")}
         </div>
     
     </div>

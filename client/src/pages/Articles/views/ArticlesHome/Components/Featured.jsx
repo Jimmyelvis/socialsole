@@ -3,27 +3,16 @@ import { ArticleCard } from "components/ui/cards/ArticleCard";
 
 
 export const Featured = ({
-  articles
+  articles = []
 }) => {
-
-  let featuredArticles;
-
-  if (articles) {
-    
-    featuredArticles = articles
-    .sort((a, b) => {
-      return a.featured - b.featured;
-    }).filter((article) => {
-      return article.featured > 0;
-    }).slice(0, 3);
-
-  } 
- 
+  const featuredArticles = [...articles]
+    .filter((article) => article.featured > 0)
+    .sort((first, second) => first.featured - second.featured)
+    .slice(0, 3);
 
   return (
-  <div className="featured-articles">
-    {featuredArticles.map((article, index) => {
-      return (
+    <div className="featured-articles">
+      {featuredArticles.map((article, index) => (
         <ArticleCard
           key={article._id}
           author={article.user}
@@ -33,8 +22,8 @@ export const Featured = ({
           contentId={article._id}
           index={index}
         />
-      )
-      })}
-  </div>
+      ))}
+      {!featuredArticles.length && <p className="articles-empty">No featured stories match these filters.</p>}
+    </div>
   )
 }

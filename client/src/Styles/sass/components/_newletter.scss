@@ -1,0 +1,46 @@
+  .articles-promo__newsletter {
+    color: $white;
+    // background: #1347a8 url('../../../assets/img/pages/articles/weekly-newsletter-bg.jpg') center / cover no-repeat;
+
+     background: #1347a8 url('../../../assets/img/pages/articles/weekly-newsletter-bg.jpg') center / cover no-repeat;
+
+    h2 {
+      margin: 0;
+      font: 2.2rem $font-heading;
+    }
+
+    >p {
+      margin: 0.7rem 0 1.5rem;
+      color: $lt-orange;
+      font-size: 1.4rem;
+    }
+
+    form {
+      display: flex;
+      gap: 0.6rem;
+
+      input {
+        min-width: 0;
+        flex: 1;
+        padding: 1rem;
+        border: 1px solid #dce3ed;
+        border-radius: 0.3rem;
+      }
+
+      button {
+        padding: 0 1.6rem;
+        border: 0;
+        border-radius: 0.3rem;
+        color: $white;
+        background: $midnightblue;
+        font: 1.4rem $font-primary;
+        cursor: pointer;
+      }
+    }
+
+    .articles-promo__status {
+      margin-bottom: 0;
+      color: $white;
+      font-size: 1.2rem;
+    }
+  }

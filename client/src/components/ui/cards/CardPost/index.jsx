@@ -4,12 +4,12 @@ import { IoEllipsisHorizontalSharp } from "react-icons/io5";
 import { SaveOptions } from "../components/SaveOptions";
 import { useRef } from "react";
 import { useSaveOptions } from "context/saveOptions";
-import parse from 'html-react-parser';
- import { Link } from "react-router-dom";
+import parse from "html-react-parser";
+import { Link } from "react-router-dom";
 
-
-export const CardPost = ({ id, author, date, headline, excerpt, likesNumber, commentsNumber, postImage, useSavesList, contentId, closeAndClear }) => {
+export const CardPost = ({ id, author, date, headline, excerpt, likesNumber, commentsNumber, postImage, useSavesList, contentId, closeAndClear, variant }) => {
   const { openMenu } = useSaveOptions();
+  const isCommunityCard = variant === "community";
 
   const parentRef = useRef();
 
@@ -18,42 +18,35 @@ export const CardPost = ({ id, author, date, headline, excerpt, likesNumber, com
    */
 
   return (
-    <div className="card-post" id={`${contentId} "parent"`} 
-      ref={parentRef}
-    >
-
-      {
-        useSavesList && (
-          <>
-            <SaveOptions 
-              useSavesList={useSavesList}
-              type="post"
-              itemId={id}
-              parentRef={parentRef}
-            />
-          </>
-        )
-      }
+    <div className="card-post" id={`${contentId} "parent"`} ref={parentRef}>
+      {useSavesList && (
+        <>
+          <SaveOptions useSavesList={useSavesList} type="post" itemId={id} parentRef={parentRef} />
+        </>
+      )}
 
       <div className="top">
         <div className="card-header">
           <AuthorHeader author={author} date={date} />
 
-          {
-            useSavesList && (
-              <IoEllipsisHorizontalSharp className="icon icon-ellipsis open-menu" id={contentId} onClick={(e) => openMenu(e.currentTarget.parentElement.parentElement.parentElement.id)} />
-            )
-          }
-        
+          {useSavesList && !isCommunityCard && (
+            <IoEllipsisHorizontalSharp className="icon icon-ellipsis open-menu" id={contentId} onClick={(e) => openMenu(e.currentTarget.parentElement.parentElement.parentElement.id)} />
+          )}
         </div>
 
-        <div className="headline">
-          <h3 className="heading-3" onClick={closeAndClear}>
-            <Link to={`/post/${id}`}>
-              {headline}
-            </Link>
-          </h3>
-        </div>
+        {useSavesList && isCommunityCard && (
+          <button
+            className="icon icon-ellipsis open-menu"
+            type="button"
+            aria-label="Save post to a list"
+            onClick={(event) => {
+              const card = event.currentTarget.closest(".card-post");
+              if (card) openMenu(card.id);
+            }}
+          >
+            <IoEllipsisHorizontalSharp aria-hidden="true" />
+          </button>
+        )}
 
         <div className="post-image">
           <img src={postImage} alt="post" />
@@ -61,11 +54,12 @@ export const CardPost = ({ id, author, date, headline, excerpt, likesNumber, com
       </div>
 
       <div className="bottom">
-        <div className="excerpt">
-          {
-            excerpt && parse(excerpt)
-          }
+        <div className="headline">
+          <h3 className="heading-3" onClick={closeAndClear}>
+            <Link to={`/post/${id}`}>{headline}</Link>
+          </h3>
         </div>
+        <div className="excerpt">{excerpt && parse(excerpt)}</div>
 
         <CardFooter likesNumber={likesNumber} commentsNumber={commentsNumber} />
       </div>

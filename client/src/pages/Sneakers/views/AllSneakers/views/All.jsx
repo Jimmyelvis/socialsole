@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { CardPicOverlay } from "components/ui/cards/CardPicOverlay";
 import Spinner from "components/common/Spinner";
 import useFadeIn from "hooks/useFadin";
@@ -6,14 +6,9 @@ import { AuthorHeader } from "components/ui/headers/authorHeader";
 import { Link } from "react-router-dom";
 import { IoEllipsisHorizontalSharp } from "react-icons/io5"; 
 import { useSaveOptions } from "context/saveOptions";
+import { CardFooter } from "components/ui/cards/components/CardFooter";
 
-
-export const All = ({ 
-  sneaker: { sneakers, loading },
-  profile
-}) => {
-
-  const [search, setSearch] = useState("");
+export const All = ({ sneakers = [], loading, profile }) => {
   const [style, isVisible , setIsVisible] = useFadeIn(2000);
   const { openMenu } = useSaveOptions();
 
@@ -22,38 +17,8 @@ export const All = ({
 
   }, []);
 
- 
-  /*
-    This function is called when an onchange event occurs when the user
-    types a search parameter in the search bar component. This sets state of the search term
-    which is then used by the (filteredSneakers) variable to filter
-    through the sneeakers
-  */
-
-  const updateSearch = (e) => {
-    setSearch(e.target.value);
-  };
-
-  let sneakerContent;
-
-  if (sneakers) {
-    
-    let filteredSneakers = sneakers.filter((sneaker) => {
-      return sneaker.model.toLowerCase().indexOf(search.toLowerCase()) !== -1 || sneaker.colorway.toLowerCase().indexOf(search.toLowerCase()) !== -1;
-    });
-
-    if (sneakers === null || loading) {
-      /* 
-        Checks to see if the sneaker state is null, if so then a loading spinner
-        is displayed, this helps undefined error on first render
-      */
-  
-      sneakerContent = <Spinner />;
-    } else {
-      sneakerContent = (
-        <React.Fragment>
-          {filteredSneakers.map((sneaker) => {
-            return (
+  const sneakerContent = loading ? <Spinner /> : sneakers.length ? (
+    sneakers.map((sneaker) => (
             <CardPicOverlay
               key={sneaker._id}
               imgBg={sneaker.mainimage}
@@ -80,30 +45,17 @@ export const All = ({
                 <h4 className="heading-4 colorway">{sneaker.colorway}</h4>
                 <h5 className="heading-4 year">{sneaker.year}</h5>
               </Link>
-
+              <CardFooter
+                likesNumber={sneaker.likes?.length || 0}
+                commentsNumber={sneaker.comments?.length || 0}
+                dark
+              />
             </CardPicOverlay>
-            );
-          })}
-        </React.Fragment>
-      );
-    }
-
-  }
-
-
+    ))
+  ) : <p className="community-empty">No community sneakers match these filters.</p>;
 
    return (
      <div className="all" style={style}>
-
-         <div className="pageheading">
-           <h2 className="heading-2">Sneakers From The Community</h2>
-           <p>All the sneakers from our user's collection</p>
-         </div>
-
-         <div className="filteredSearch">
-           <input type="text" placeholder="Filter By Model or Colorway" value={search} onChange={updateSearch} className="form-control" />
-         </div>
-
          <div className="sneakeritems">{sneakerContent}</div>
        
      </div>

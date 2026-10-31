@@ -1,10 +1,10 @@
 import React from "react";
 import { Panel } from "components/ui/Panel";
-import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
+import { getFormattedDate } from "utils/formatDate";
 
 export const HorizontalCard = ({
-  imgBg, headline, excerpt, contentId, index, label
+  imgBg, headline, contentId, author, date
 }) => {
   return (
     <Panel className="h-card">
@@ -16,16 +16,13 @@ export const HorizontalCard = ({
         </div>
 
         <div className="right">
-          <h3 className="heading-3 headline">{headline}</h3>
-          <div className="text">
-          {parse(excerpt)}
+          <h3 className="heading-3 headline">
+            <Link to={`/article/${contentId}`}>{headline}</Link>
+          </h3>
+          <div className="article-editorial__meta">
+            {author?.name && <span>{author.name}</span>}
+            {date && <time dateTime={new Date(date).toISOString()}>{getFormattedDate(date)}</time>}
           </div>
-
-          <p className="readmore">
-            <Link to={`/article/${contentId}`}>
-              Read More
-            </Link>
-          </p>
         </div>
 
       </div>

@@ -56,6 +56,43 @@ router.post("/homepage-hero-img-change", (req, res) => {
     .catch(err => res.status(404).json({ nosettingsfound: "No settings found" }));
 });
 
+// @desc  Page hero image management for the pages that are not the homepage, uses a case statement to determine which page the image belongs to. If the page is not recognized, it returns an error.
+// @route   POST api/settings/page-hero-img
+// @desc    Add a new page hero image
+// @access  Private
+
+router.post("/page-hero-img", (req, res) => {
+  const { page, img } = req.body;
+  Settings.findOne()
+    .then(settings => {
+      if (settings) {
+        switch (page) {
+          case "post":
+            settings.postPageHeroImgs.push(img);
+            break;
+          case "sneaker":
+            settings.sneakerPageHeroImgs.push(img);
+            break;
+          case "article":
+            settings.articlePageHeroImgs.push(img);
+            break;
+          case "profile":
+            settings.profilePageHeroImgs.push(img);
+            break;
+          default:
+            return res.status(400).json({ invalidpage: "Invalid page specified" });
+        }
+        settings.save().then(updatedSettings => res.json(updatedSettings));
+      } else {
+        res.status(404).json({ nosettingsfound: "No settings found" });
+      }
+    })
+    .catch(err => res.status(404).json({ nosettingsfound: "No settings found" }));
+});
+
+
+
+
 
 // @route   DELETE api/settings/homepage-hero-img
 // @desc    Delete an existing homepage hero image

@@ -1,96 +1,153 @@
-import React, { useState, useEffect } from 'react'
+import React, { useEffect, useState } from "react";
 import { CardPost } from "components/ui/cards/CardPost";
 import Spinner from "components/common/Spinner";
-import useFadeIn from "hooks/useFadin";
+import { IoOptionsOutline, IoSearchOutline } from "react-icons/io5";
 
+const categories = [
+  "All",
+  "Jordan",
+  "Nike",
+  "Adidas",
+  "Yeezy",
+  "New Balance",
+  "On Feet",
+  "Collection",
+  "Discussion",
+  "Pickup",
+];
 
+const normalize = (value) => value.toLowerCase().replace(/[-_]/g, " ").trim();
 
-export const All = ({
-  post: { posts, loading },
-  profile
-}) => {
+const postLikes = (post) => post.likes?.length || 0;
+const postComments = (post) => post.comments?.length || 0;
 
+export const All = ({ post: { posts, loading }, profile }) => {
   const [search, setSearch] = useState("");
-  const [style, isVisible , setIsVisible] = useFadeIn(2000);
+  const [category, setCategory] = useState("All");
+  const [sortBy, setSortBy] = useState("newest");
+  const [filtersVisible, setFiltersVisible] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(6);
 
- 
-    useEffect(() => {
-      setIsVisible(true);
+  useEffect(() => {
+    setVisibleCount(6);
+  }, [search, category, sortBy]);
 
-    console.log("useEffect");
-    }, []);
+  const availablePosts = Array.isArray(posts) ? posts : [];
+  const filteredPosts = availablePosts
+    .filter((item) => {
+      const tags = Array.isArray(item.tags) ? item.tags : [];
+      const matchesCategory =
+        category === "All" || tags.some((tag) => normalize(tag).includes(normalize(category)));
+      const author = typeof item.user === "object" ? item.user?.name || "" : "";
+      const searchableText = [item.headline, item.text, author, ...tags]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
 
-
-  /*
-   This function is called when an onchange event occurs when the user
-   types a search parameter in the search bar component. This sets state of the search term
-   which is then used by the (filteredPosts) variable to filter
-   through the posts
- */
-
-  const updateSearch = (e) => {
-    setSearch(e.target.value);
-  };
-
-  // const { posts, loading } = post;
-  let postContent;
-
-  if (posts) {
-    let filteredPosts = posts.filter((post) => {
-      return post.headline.toLowerCase().indexOf(search.toLowerCase()) !== -1;
+      return matchesCategory && searchableText.includes(search.toLowerCase().trim());
+    })
+    .sort((left, right) => {
+      if (sortBy === "likes") return postLikes(right) - postLikes(left);
+      if (sortBy === "comments") return postComments(right) - postComments(left);
+      return new Date(right.date || 0) - new Date(left.date || 0);
     });
-    
-    if (posts === null || loading) {
-      /* 
-       Checks to see if the post state is null, if so then a loading spinner
-       is displayed, this helps undefined error on first render
-     */
-      postContent = <Spinner />;
-    } else {
-      postContent = (
-        <React.Fragment>
-          {filteredPosts.map((post) => {
-            return( 
-            <CardPost 
-               key={post._id}
-               id={post._id}
-               contentId={post._id}
-               author={post.user}
-               date={post.date}
-               headline={post.headline}
-               excerpt={post.text}
-               likesNumber={post.likes.length}
-               commentsNumber={post.comments.length}
-               postImage={post.headerimage}
-               useSavesList={profile && profile.lists}
-             />
-            );
-          })}
-        </React.Fragment>
-      );
-    }
 
-  }
-
-
-
+  const visiblePosts = filteredPosts.slice(0, visibleCount);
 
   return (
-    
-        <div className="all-posts" style={style}>
-          <div className="pageheading">
-            <h2 className="heading-2">Posts From The Community</h2>
-            <p>All the posts from our community</p>
-          </div>
-
-          <div className="filteredSearch">
-            <input type="text" placeholder="Filter By Headline" value={search} onChange={updateSearch} className="form-control" />
-          </div>
-
-          <div className="posts">{postContent}</div>
+    <section className="all-posts" aria-label="All community posts">
+      <div className="post-toolbar">
+        <label className="post-search">
+          <span className="visually-hidden">Search community posts</span>
+          <IoSearchOutline className="search-icon" aria-hidden="true" />
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search posts, users, sneakers or topics..."
+          />
+        </label>
+        <div className="post-toolbar-actions">
+          <label className="post-sort">
+            <span>Sort by:</span>
+            <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
+              <option value="newest">Newest</option>
+              <option value="likes">Most Likes</option>
+              <option value="comments">Most Comments</option>
+            </select>
+          </label>
+          <button
+            className="post-filter-toggle"
+            type="button"
+            aria-label={filtersVisible ? "Hide category filters" : "Show category filters"}
+            aria-controls="post-category-filters"
+            aria-expanded={filtersVisible}
+            onClick={() => setFiltersVisible((visible) => !visible)}
+          >
+            <IoOptionsOutline aria-hidden="true" />
+          </button>
         </div>
-      
-        
-  )
-}
+      </div>
+
+      <div
+        id="post-category-filters"
+        className="category-filters"
+        role="group"
+        aria-label="Filter posts by category"
+        hidden={!filtersVisible}
+      >
+        {categories.map((item) => (
+          <button
+            className={`category-chip${category === item ? " is-active" : ""}`}
+            key={item}
+            type="button"
+            aria-pressed={category === item}
+            onClick={() => setCategory(item)}
+          >
+            {item}
+          </button>
+        ))}
+      </div>
+
+      {loading ? (
+        <div className="posts-state"><Spinner /></div>
+      ) : posts === null ? (
+        <p className="posts-state">Community posts are unavailable right now. Please try again later.</p>
+      ) : availablePosts.length === 0 ? (
+        <p className="posts-state">No community posts have been shared yet.</p>
+      ) : filteredPosts.length === 0 ? (
+        <p className="posts-state">No posts match these filters. Try another search or category.</p>
+      ) : (
+        <div className="posts">
+          {visiblePosts.map((item) => (
+            <CardPost
+              key={item._id}
+              id={item._id}
+              contentId={item._id}
+              author={item.user}
+              date={item.date}
+              headline={item.headline}
+              excerpt={item.text}
+              likesNumber={postLikes(item)}
+              commentsNumber={postComments(item)}
+              postImage={item.headerimage}
+              useSavesList={profile && profile.lists}
+              variant="community"
+            />
+          ))}
+        </div>
+      )}
+
+      {!loading && visiblePosts.length < filteredPosts.length && (
+        <button
+          className="load-more-posts"
+          type="button"
+          onClick={() => setVisibleCount((count) => count + 6)}
+        >
+          Load More Posts
+        </button>
+      )}
+    </section>
+  );
+};
 

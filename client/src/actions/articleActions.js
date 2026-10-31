@@ -81,7 +81,7 @@ export const addNewRelease = (articleData, history) => (dispatch) => {
 export const getArticles =
   (load = true) =>
   (dispatch) => {
-    if (load) dispatch(setArticleLoading);
+    if (load) dispatch(setArticleLoading());
     axios
       .get("/api/articles")
       .then((res) =>
@@ -92,7 +92,7 @@ export const getArticles =
       )
       .catch((err) =>
         dispatch({
-          type: GET_ARTICLES,
+          type: GET_ERRORS,
           payload: null,
         })
       );

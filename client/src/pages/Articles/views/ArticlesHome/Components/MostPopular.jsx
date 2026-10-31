@@ -1,44 +1,41 @@
 import React from 'react'
-import { CardPicOverlay } from 'components/ui/cards/CardPicOverlay'
-import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
+import { getFormattedDate } from "utils/formatDate";
+import articleImageFallback from "assets/img/pages/articles/articles-header.jpg";
 
 export const MostPopular = ({
-  articles
+  articles = []
 }) => {
-
-  let mostPopular;
-
-  if (articles) {
-
-    mostPopular = articles
-    .sort((a, b) => {
-      return b.comments.length - a.comments.length;
-    }).filter((article) => {
-      return article.comments.length > 0;
-    }).slice(0, 4);
-
-  }
-
+  const mostPopular = [...articles]
+    .sort((first, second) => {
+      const firstPopularity = (first.likes?.length || 0) + (first.comments?.length || 0);
+      const secondPopularity = (second.likes?.length || 0) + (second.comments?.length || 0);
+      return secondPopularity - firstPopularity;
+    })
+    .slice(0, 5);
 
   return (
-    <div className='most-popular'>
-
-      <div className="most-popular_articles">
-
-        {mostPopular.map((article, index) => {
-          return (
-            <CardPicOverlay key={article._id} imgBg={article.fullheaderimage} contentId={article._id} index={index}>
-              <h2 className="heading-2 headline">
-                <Link to={`/article/${article._id}`}>{article.headline}</Link>
-              </h2>
-
-              <div className="excerpt">{parse(article.text)}</div>
-            </CardPicOverlay>
-          );
-        })}
-      </div>
-
+    <div className="article-popular-list">
+      {mostPopular.map((article, index) => (
+        <article className="article-popular-list__item" key={article._id}>
+          <span className="article-popular-list__rank">{index + 1}</span>
+          <Link className="article-popular-list__image" to={`/article/${article._id}`} aria-label={article.headline}>
+            <img
+              src={article.fullheaderimage || articleImageFallback}
+              alt=""
+              onError={(event) => {
+                event.currentTarget.onerror = null;
+                event.currentTarget.src = articleImageFallback;
+              }}
+            />
+          </Link>
+          <div className="article-popular-list__copy">
+            <h3 className="heading-3 popular-heading"><Link to={`/article/${article._id}`}>{article.headline}</Link></h3>
+            <p>{getFormattedDate(article.date)} <span aria-hidden="true">•</span> {Math.max(1, Math.ceil(String(article.text || "").replace(/<[^>]*>/g, " ").trim().split(/\s+/).filter(Boolean).length / 200))} min read</p>
+          </div>
+        </article>
+      ))}
+      {!mostPopular.length && <p className="articles-empty">Stories will appear here as readers engage.</p>}
     </div>
   )
 }

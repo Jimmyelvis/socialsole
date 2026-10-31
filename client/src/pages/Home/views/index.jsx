@@ -4,6 +4,7 @@ import Search from "components/ui/Search";
 import { connect } from "react-redux";
 import { Link } from "react-router-dom";
 import { FeaturedArticles } from "../components/FeaturedArticles";
+import HomeHero from "../components/HomeHero";
 import { CommHighlights } from "../components/CommHighlights";
 import FeaturedCollections from "../components/FeaturedCollections";
 import { Latestnews } from "../components/Latestnews";
@@ -16,8 +17,6 @@ import { getResults } from "actions/searchActions";
 import { RenderResults } from "components/ui/Search/components/RenderResults";
 import { useDocumentTitle } from "hooks/useDocumentTitle";
 import searchIcon from "assets/img/icons/home-search-white70.svg";
-import usersIcon from "assets/img/icons/icon-users.svg";
-import articleIcon from "assets/img/icons/icon-article.svg";
 import Modal from "components/ui/Modal";
 
 const searchCategories = ["All", "Jordan", "Nike", "Adidas", "Yeezy", "Sneaker Care", "Releases", "Community"];
@@ -102,30 +101,9 @@ const Home_page = ({ getArticles, getPosts, getFeaturedProfiles, article: { arti
 
   return (
     <div className="home-page">
-      <section className="home-hero" aria-labelledby="home-hero-title">
-        <div className="home-hero__inner">
-          <div className="home-hero__copy">
-            <p className="home-hero__eyebrow">
-              <span /> Built for sneakerheads
-            </p>
-            <h1 id="home-hero-title">
-              The Home for
-              <br />
-              Sneaker <span>Culture.</span>
-            </h1>
-            <p className="home-hero__intro">Discover sneaker news, share your collection, follow upcoming releases, and connect with other sneaker fans.</p>
-            <div className="home-hero__actions">
-              <Link className="home-button home-button--blue" to="/profiles">
-                <img src={usersIcon} alt="" /> Join the Community
-              </Link>
-              <Link className="home-button home-button--glass" to="/articles">
-                <img src={articleIcon} alt="" /> Read Latest Articles
-              </Link>
-            </div>
-          </div>
-        </div>
+      <HomeHero>
         <HomeSearch />
-      </section>
+      </HomeHero>
 
       <main className="home-main container">
         <div className="home-main__content">

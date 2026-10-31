@@ -36,7 +36,7 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   const { isModalOpen, openModal, openOverlay, isOverlayOpen, closeModal } = useModal();
   const location = useLocation();
   const isHome = location.pathname === "/";
-  
+
   const [scrolled, setScrolled] = useState(false);
 
   /*
@@ -84,28 +84,28 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
     }
   };
 
-  const changeBg = () => { 
-    
-    if(window.scrollY >= 80){
+  const changeBg = () => {
+
+    if (window.scrollY >= 80) {
       setScrolled(true);
-    }else{
+    } else {
       setScrolled(false);
     }
 
-   }
+  }
 
   window.addEventListener('scroll', changeBg);
 
-  const setNavBarClass = () => { 
+  const setNavBarClass = () => {
 
- 
+
     if (isHome) {
       return scrolled ? "navbar home-navbar active" : "navbar home-navbar"
     } else {
       return scrolled ? "navbar navbar-wht-bg  active" : "navbar navbar-wht-bg"
     }
 
-    
+
   }
 
   const onLogoutClick = (e) => {
@@ -199,155 +199,93 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   */
   const { isAuthenticated } = auth;
 
-  const authLinks = (
+  const closeMobileMenu = () => {
+    if (checked) {
+      setvalues((current) => ({ ...current, checked: false }));
+    }
+  };
+
+  const navLinks = (
     <React.Fragment>
       <li className="nav-item home"
-        onClick={() => {
-          checked && setvalues({ ...values, checked: false });
-        }} 
+        onClick={closeMobileMenu}
       >
         <Link to="/">Home</Link>
       </li>
-      <li className="nav-item" >
-        <Link 
-          to="/articles">Articles</Link>
-      </li>
-      <li className="nav-item parent">
-        Community
-        <ul className="submenu">
-          <div
-             onClick={() => {
-              checked && setvalues({ ...values, checked: false });
-            }} 
-          >
-            <Link to="/allposts">Posts</Link>
-          </div>
-
-          <div
-              onClick={() => {
-                checked && setvalues({ ...values, checked: false });
-              }}
-          >
-            <Link to="/allsneakers">Sneakers</Link>
-          </div>
-
-          <div
-              onClick={() => {
-                checked && setvalues({ ...values, checked: false });
-              }}
-          >
-            <Link to="/profiles">Profiles</Link>
-          </div>
-        </ul>
-      </li>
-      <li className="nav-item">
-        <Link to="/dashboard">Dashboard</Link>
-      </li>
-      {
-        auth.user?.role === "admin" ? (
-          <li className="nav-item">
-            <Link to="/admin">Admin</Link>
-          </li>
-        ) : null
-          
-      }
-      <li>
-        <FaSearch
-          className="icon icon-search"
-          onClick={() => {
-            openModal(compOrigin), setModalTarget("search_overlay");
-            changechecked();
-          }}
-        />
-      </li>
-      <li>
-        <SignedIn user={auth.user} onClick={onLogoutClick} profile={profile} />
-      </li>
-    </React.Fragment>
-  );
-
-  const guestLinks = (
-    <React.Fragment>
-      <li className="nav-item home"
-        onClick={() => {
-          checked && setvalues({ ...values, checked: false });
-        }} 
-      >
-        <Link to="/">Home</Link>
-      </li>
-      <li className="nav-item"
-        onClick={() => {
-          checked && setvalues({ ...values, checked: false });
-        }} 
-      >
+      <li className="nav-item" onClick={closeMobileMenu}>
         <Link to="/articles">Articles</Link>
       </li>
       <li className="nav-item parent">
         Community
         <ul className="submenu">
-          <div
-             onClick={() => {
-              checked && setvalues({ ...values, checked: false });
-            }} 
-          >
+          <div onClick={closeMobileMenu}>
             <Link to="/allposts">Posts</Link>
           </div>
-
-          <div
-              onClick={() => {
-                checked && setvalues({ ...values, checked: false });
-              }}
-          >
+          <div onClick={closeMobileMenu}>
             <Link to="/allsneakers">Sneakers</Link>
           </div>
-
-          <div
-              onClick={() => {
-                checked && setvalues({ ...values, checked: false });
-              }}
-          >
+          <div onClick={closeMobileMenu}>
             <Link to="/profiles">Profiles</Link>
           </div>
         </ul>
       </li>
-      <li
-        className="nav-item"
-        onClick={() => {
-          openModal(compOrigin), setModalTarget("login");
-        }}
-      >
-        Login
-      </li>
-      <li
-        className="nav-item"
-        onClick={() => {
-          openModal(compOrigin), setModalTarget("register");
-        }}
-      >
-        Sign Up
-      </li>
-      <li>
-        <FaSearch
-          className="icon icon-search"
-          onClick={() => {
-            openModal(compOrigin), setModalTarget("search_overlay");
-            changechecked();
-          }}
-        />
-      </li>
+
+      {isAuthenticated ? (
+        <>
+          <li className="nav-item">
+            <Link to="/dashboard">Dashboard</Link>
+          </li>
+          {auth.user?.role === "admin" && (
+            <li className="nav-item">
+              <Link to="/admin">Admin</Link>
+            </li>
+          )}
+        </>
+      ) : (
+        <>
+          <li className="nav-item" onClick={() => {
+            openModal(compOrigin);
+            setModalTarget("login");
+          }}>
+            Login
+          </li>
+          <li className="nav-item" onClick={() => {
+            openModal(compOrigin);
+            setModalTarget("register");
+          }}>
+            Sign Up
+          </li>
+        </>
+      )}
+
+
+      <div className="right">
+
+        <li>
+          <FaSearch
+            className="icon icon-search"
+            onClick={() => {
+              openModal(compOrigin), setModalTarget("search_overlay");
+              changechecked();
+            }}
+          />
+        </li>
+        {isAuthenticated && (
+          <li>
+            <SignedIn user={auth.user} onClick={onLogoutClick} profile={profile} />
+          </li>
+        )}
+      </div>
     </React.Fragment>
   );
 
-
-
   return (
-    <div className={ setNavBarClass()}>
+    <div className={setNavBarClass()}>
 
       <img src={Logo} alt="Social Sole" className="logo" />
 
       <MobileMenu
-        authLinks={authLinks}
-        guestLinks={guestLinks}
+        navLinks={navLinks}
         isAuthenticated={isAuthenticated}
         changechecked={changechecked}
         checked={values.checked}
@@ -356,9 +294,9 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
         profile={profile}
       />
 
-  
+
       <ul className={`authGuestlinks`}>
-        {isAuthenticated ? authLinks : guestLinks}
+        {navLinks}
       </ul>
 
       <Modal
