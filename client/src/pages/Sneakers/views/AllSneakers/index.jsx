@@ -76,7 +76,6 @@ const Sneakers = ({ sneaker, getSneakers, profile: { profile } }) => {
 
   const imgs = [
     `https://res.cloudinary.com/dwgjvssdt/image/upload/v1792864236/magnific_a-realistic-image-of-rese_SOLraQIUb8_hixb7j.jpg`,
-    "https://res.cloudinary.com/dwgjvssdt/image/upload/v1792864236/magnific_website-hero-image-with-p_J9SsWs8Oq4.jpeg",
     "https://res.cloudinary.com/dwgjvssdt/image/upload/v1791759248/magnific_a-highly-detailed-hyperre_rlkXyunxtc_rlhvzg.jpg",
     "https://res.cloudinary.com/dwgjvssdt/image/upload/v1791759222/magnific_do-not-change-the-backgro_EbFUiZcuuO_ybdqbn.png",
   ];
@@ -85,14 +84,16 @@ const Sneakers = ({ sneaker, getSneakers, profile: { profile } }) => {
 
   return (
     <div className="all-sneakers">
-      <FullImageHeader image={bgImg}>
-        <div className="header-info">
+      <FullImageHeader 
+        image={`https://res.cloudinary.com/dwgjvssdt/image/upload/v1792864236/magnific_a-realistic-image-of-rese_SOLraQIUb8_hixb7j.jpg`} 
+        imgs={imgs} 
+        randomBg
+      >
           <p className="community-eyebrow">Community</p>
           <h1 className="heading-1 full-img-heading">
             Sneakers <span className="highlight">From The Community</span>
           </h1>
           <p className="community-hero__intro">See what sneaker fans are sharing, collecting, wearing, and talking about.</p>
-        </div>
       </FullImageHeader>
 
       <main className="community-content">

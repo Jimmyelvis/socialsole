@@ -4,52 +4,13 @@
   padding-bottom: 8rem;
   background-color: #f2f3f5;
 
-  .community-hero {
-    grid-column: full-start / full-end;
-    min-height: 45rem;
-    display: grid;
-    @include gridTempColumn;
-    align-items: center;
-    background-image: linear-gradient(90deg, rgb(2 4 16 / 78%) 0%, rgb(2 4 16 / 40%) 62%, rgb(2 4 16 / 16%) 100%), url("../../../assets/img/pages/community-posts-hero.png");
-    background-size: cover;
-    background-position: center 47%;
+  .fullimageheader {
 
-    .hero-content {
-      grid-column: col-start 2 / col-end 10;
-      padding: 7rem 0;
+    img {
+      object-position: center 44%;
     }
 
-    .eyebrow {
-      margin: 0 0 1.4rem;
-      color: $orange;
-      font-family: $font-primary;
-      font-size: 2rem;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
 
-    h1 {
-      max-width: 100rem;
-      margin: 0;
-      color: $white;
-      font-family: $font-display;
-      font-size: 7.2rem;
-      line-height: 0.98;
-
-      span {
-        color: #2d8cf0;
-      }
-    }
-
-    .hero-subtitle {
-      max-width: 76rem;
-      margin: 2rem 0 0;
-      color: $white;
-      font-family: $font-primary;
-      font-size: 2.2rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
   }
 
   .container {
@@ -279,9 +240,9 @@
         box-shadow: 0 0.4rem 0.9rem 0.5rem #f0f1f6;
 
         .top {
-          flex: 0 0 55.8%;
-          height: 55.8%;
-          margin: 1.3% 1.8% 0 2.1%;
+          // flex: 0 0 55.8%;
+          height: 40rem;
+          margin: 2% 1.8% 0 2.1%;
           overflow: visible;
 
           .post-image {
@@ -289,7 +250,7 @@
             inset: 0;
             overflow: hidden;
             height: auto;
-            border-radius: 7.6rem 7.6rem 4.6rem 4.6rem;
+            border-radius: 7.2rem;
 
             img {
               display: block;
@@ -302,19 +263,24 @@
           .card-header {
             position: absolute;
             right: 0;
-            bottom: 0;
+            bottom: -1rem;
             left: 0;
             width: auto;
-            height: 17%;
+            height: 19%;
             padding: 0;
             border: 0;
-            background: rgb(123 202 255 / 68%);
-            backdrop-filter: none;
+            background: rgb(123 202 255 / 77%);
+            backdrop-filter: blur(5px) brightness(1);
             overflow: visible;
             z-index: 1;
-            border-radius: 0 0 4.6rem 4.6rem;
+            border-radius: 0 0 11rem 11rem;
 
             .author-header--with-date {
+              position: relative;
+              display: flex;
+              width: 100%;
+              padding-left: 4rem;
+              gap: 3rem;
 
               &>.open-menu {
                 position: absolute;
@@ -343,14 +309,7 @@
                 }
               }
 
-              position: relative;
-              display: grid;
-              grid-template-columns: 13rem minmax(0, 1fr);
-              grid-template-rows: repeat(2, min-content);
-              align-items: center;
-              column-gap: 1.5rem;
-              width: 100%;
-              padding-left: 4rem;
+
 
               .avatar {
                 position: relative;
@@ -375,7 +334,7 @@
                 margin: 0;
                 color: $white;
                 font-family: $font-display;
-                font-size: 1.7rem;
+                font-size: 3.3rem;
                 line-height: 1.2;
               }
 
@@ -383,25 +342,13 @@
                 grid-column: 2;
                 color: #005094;
                 font-family: $font-primary;
-                font-size: 1.2rem;
+                font-size: 1.6rem;
                 line-height: 1.2;
               }
             }
           }
 
-          .open-menu {
-            position: absolute;
-            z-index: 2;
-            top: 2rem;
-            right: 2rem;
-            width: 4.3rem;
-            height: 4.3rem;
-            padding: 0.9rem;
-            border-radius: 50%;
-            background: rgb(255 255 255 / 51%);
-            color: $midnightblue;
-          }
-
+          
           .headline {
             position: absolute;
             top: calc(100% + 5.7rem);
@@ -434,19 +381,9 @@
           flex: 1;
           flex-direction: column;
           min-height: 0;
-          padding: 12.6rem 8.2% 2.4rem;
+          padding: 6.6rem 5rem 4.4rem;
           background: transparent;
 
-          .excerpt {
-            color: #728fae;
-            font-family: $font-primary;
-            font-size: 1.4rem;
-            line-height: 1.45;
-
-            p {
-              margin: 0;
-            }
-          }
 
           .card-footer {
             position: static;
@@ -461,8 +398,8 @@
               gap: 1.2rem;
 
               .total {
-                color: $orange;
-                font-size: 1.6rem;
+                color: $lt-orange;
+                font-size: 2.6rem;
               }
             }
           }

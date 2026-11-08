@@ -312,6 +312,22 @@ export const getProfiles = () => dispatch => {
     );
 };
 
+export const sendFriendRequest = (targetProfileId, yourProfileId) => dispatch => {
+  return axios
+    .post("/api/profile/addfriendrequest", {
+      reqProfile_id: targetProfileId,
+      yourProfile_id: yourProfileId,
+    })
+    .then(() => {
+      dispatch(setAlert("Connection request sent", "success"));
+      return true;
+    })
+    .catch((error) => {
+      dispatch(setAlert(error.response?.data?.msg || "Could not send the connection request", "error"));
+      return false;
+    });
+};
+
 
 export const getYourComments = (userData) => dispatch => {
   axios

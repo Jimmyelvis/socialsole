@@ -66,6 +66,14 @@
     }
   }
 
+  &-ghost {
+    background: linear-gradient(0deg, hsl(213, 43%, 93%) 0%, #f0f2f6 80%);
+
+    a {
+      color: $alternateblue;
+    }
+  }
+
 }
 
 .btn-rounded {

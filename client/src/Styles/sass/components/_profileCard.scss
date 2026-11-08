@@ -1,109 +1,339 @@
-.profileCard {
-  display: grid;
-  grid-template-columns: minmax(6rem, 30%) 1fr;
-  align-items: center;
-  column-gap: 3rem;
-  min-height: 37rem;
-  position: relative;
-  padding: 4rem 6rem;
-  border: 3px solid rgba(150, 171, 201, 0.28);
-  box-shadow: 0px 10px 50px rgba(83, 94, 99, 0.2);
-  border-radius: 12px;
+// .profileCard {
+//   display: grid;
+//   grid-template-columns: minmax(6rem, 30%) 1fr;
+//   align-items: center;
+//   column-gap: 3rem;
+//   min-height: 37rem;
+//   position: relative;
+//   padding: 4rem 6rem;
+//   border: 3px solid rgba(150, 171, 201, 0.28);
+//   box-shadow: 0px 10px 50px rgba(83, 94, 99, 0.2);
+//   border-radius: 12px;
 
-  @include respond(bp-medium) {
-    height: auto;
-    grid-template-columns: 1fr;
-    padding: 5rem 2rem;
+//   @include respond(bp-medium) {
+//     height: auto;
+//     grid-template-columns: 1fr;
+//     padding: 5rem 2rem;
+//   }
+
+//   .left {
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     padding: 1.4rem 0;
+
+//     .avatar {
+//       position: relative;
+//       z-index: 1000;
+//       width: 16.9rem;
+//       height: 16.9rem;
+//       border-radius: 50%;
+//       overflow: hidden;
+//     }
+
+//     .socials {
+//       display: flex;
+//       gap: 2rem;
+//     }
+//   }
+
+//   .right {
+
+//     .name {
+//       font-size: 3.2rem;
+//       color: $midnightblue;
+//       margin-bottom: 1rem;
+//     }
+
+//     .fav-sneaker {
+//       color: $midnightblue;
+//       display: flex;
+//       gap: 2rem;
+//       align-items: baseline;
+//       font-size: 2.4rem;
+//       margin-bottom: 1rem;
+//     }
+
+//     .sneaker {
+//       font-weight: bold;
+//       font-size: 2.2rem;
+//       color: $alternateblue;
+
+//       @include respond(bp-medium) {
+//         margin-left: 1rem;
+//       }
+//     }
+
+//     .location {
+//       color: $lt-orange;
+//       font-size: 2.4rem;
+//       margin-bottom: 2rem;
+//     }
+
+//     .name,
+//     .fav-sneaker,
+//     .location {
+//       @include respond(bp-medium) {
+//         text-align: center;
+//         display: block
+//       }
+//     }
+
+//     .bio {
+//       @include lineClamp(3);
+//       width: 80%;
+
+//       @include respond(bp-medium) {
+//         margin: 4rem auto;
+//       }
+//     }
+//   }
+
+//   .btn-lightblue {
+//     position: absolute;
+//     bottom: 2.2rem;
+//     right: 4rem;
+//     padding: 0.8rem 2.3rem;
+//     font-size: 1.6rem;
+//     text-transform: none;
+//   }
+
+//   .icon {
+//     height: 2.3rem;
+//     width: 2.3rem;
+//     display: block;
+//   }
+
+//   .icon-facebook {
+//     height: 2.3rem;
+//     width: 2rem;
+//   }
+// }
+
+// Styles for ProfileCard variant="directory" only; the base .profileCard above is the default variant.
+.profileCard--directory {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 1.8rem 1.4rem;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  padding: 2rem;
+  background: $white;
+  border: 1px solid rgba($midnightblue, 0.13);
+  border-radius: 0.7rem;
+  box-shadow: 0 0.5rem 1.8rem rgba($midnightblue, 0.06);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+
+  &:hover {
+    border-color: rgba($alternateblue, 0.38);
+    box-shadow: 0 0.8rem 2.2rem rgba($midnightblue, 0.1);
   }
 
-  .left {
+  .profileCard__identity {
     display: flex;
     flex-direction: column;
+    margin: 0 auto;
+    text-align: center;
     align-items: center;
-    padding: 1.4rem 0;
+    gap: 0.5rem;
+  }
+
+  .avatar {
+    width: 10rem;
+    height: 10rem;
+  }
+
+
+  .name {
+    font-size: 3rem;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: $alternateblue;
+    }
+  }
+
+  .profileCard__location,
+  .profileCard__favorite {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.8rem;
+    line-height: 1.4;
+    color: $alternateblue;
+  }
+
+  .profileCard__location span,
+  .profileCard__favorite {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .profileCard__location img {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: 0 0 auto;
+  }
+
+
+  .profileCard__favorite {
+    background: $alternateblue;
+    padding: 0.5rem 5rem;
+    border-radius: 1.8rem;
+    color: $white;
+    font-weight: bold;
+    font-size: 1.6rem;
+  }
+
+
+  .profileCard__favorite-icon {
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: 0 0 auto;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .profileCard__favorite--empty {
+    color: rgba($maintext, 0.68);
+  }
+
+  .profileCard__stats {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 0;
+    padding: 1.2rem 0;
+    border-top: 1px solid rgba($midnightblue, 0.1);
+    border-bottom: 1px solid rgba($midnightblue, 0.1);
+
+    .profileCard__stat {
+      min-width: 0;
+      text-align: center;
+    }
+
+    dd {
+      margin: 0;
+      color: $midnightblue;
+      font-family: $font-display;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    dt {
+      color: $alternateblue;
+      font-size: 1.7rem;
+    }
+  }
+
+  .profileCard__actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    .btn {
+      min-height: 3.8rem;
+      padding: 0.7rem 1.8rem;
+      font-size: 1.7rem;
+      color: $maintext;
+    }
+
+    .btn-rounded {
+      border-radius: 0.5rem;
+    }
+
+    .btn:disabled {
+      opacity: 0.75;
+      cursor: default;
+    }
+
+    .btn-overRide {
+      color: $white !important;
+    }
+  }
+
+  .profileCard__view {
+    display: grid;
+    place-items: center;
+    width: 3.8rem;
+    height: 3.8rem;
+    border: 1px solid rgba($midnightblue, 0.15);
+    border-radius: 0.5rem;
+
+    img {
+      width: auto;
+      height: auto;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $alternateblue;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.profileCard--directory.profileCard--list {
+  grid-template-columns: minmax(0, 1.2fr) minmax(24rem, 1fr) auto;
+  gap: 1.6rem 2.4rem;
+  grid-template-rows: repeat(2, max-content);
+
+  .profileCard__identity {
+    grid-column: 1 / -1;
+    flex-direction: unset;
+    width: 100%;
+    gap: 3rem;
 
     .avatar {
-      position: relative;
-      z-index: 1000;
-      width: 16.9rem;
-      height: 16.9rem;
-      border-radius: 50%;
-      overflow: hidden;
-    }
-
-    .socials {
-      display: flex;
-      gap: 2rem;
+      width: 7rem;
+      height: 7rem;
     }
   }
 
-  .right {
-
-    .name {
-      font-size: 3.2rem;
-      color: $midnightblue;
-      margin-bottom: 1rem;
-    }
-
-    .fav-sneaker {
-      color: $midnightblue;
-      display: flex;
-      gap: 2rem;
-      align-items: baseline;
-      font-size: 2.4rem;
-      margin-bottom: 1rem;
-    }
-
-    .sneaker {
-      font-weight: bold;
-      font-size: 2.2rem;
-      color: $alternateblue;
-
-      @include respond(bp-medium) {
-        margin-left: 1rem;
-       }
-    }
-
-    .location {
-      color: $lt-orange;
-      font-size: 2.4rem;
-      margin-bottom: 2rem;
-    }
-
-    .name, .fav-sneaker, .location {
-      @include respond(bp-medium) {
-        text-align: center;
-        display: block
-      }
-    }
-
-    .bio {
-      @include lineClamp(3);
-      width: 80%;
-
-      @include respond(bp-medium) {
-        margin: 4rem auto;
-      }
-    }
+  .profileCard__location,
+  .profileCard__favorite,
+  .profileCard__stats {
+    display: none;
   }
 
-  .btn-lightblue {
-    position: absolute;
-    bottom: 2.2rem;
-    right: 4rem;
-    padding: 0.8rem 2.3rem;
-    font-size: 1.6rem;
-    text-transform: none;
+
+  .profileCard__actions {
+    grid-column: 1 / -1;
   }
 
-  .icon {
-    height: 2.3rem;
-    width: 2.3rem;
-    display: block;
-  }
+  @include respond(bp-medium) {
+    grid-template-columns: minmax(0, 1fr) auto;
 
-  .icon-facebook {
-    height: 2.3rem;
-    width: 2rem;
+    .profileCard__stats {
+      grid-column: 1 / -1;
+    }
+
+    .profileCard__actions {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@include respond(bp-small) {
+  .profileCard--directory {
+    padding: 1.6rem;
   }
 }

@@ -35,7 +35,11 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   const { checked, showlogin, showregister, name, email, avatar, password, password2 } = values;
   const { isModalOpen, openModal, openOverlay, isOverlayOpen, closeModal } = useModal();
   const location = useLocation();
-  const isHome = location.pathname === "/";
+  const isClearBg = (() => {
+    return location.pathname === "/" || location.pathname === "/allsneakers" || location.pathname === "/allposts"
+    || location.pathname === "/profiles"
+    ;
+  })();
 
   const [scrolled, setScrolled] = useState(false);
 
@@ -43,7 +47,7 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
     This will be used to determine what component called the modal
     this will be passed as a prop to the modal component, and the 
     modal context 
-  */
+  */  
   const compOrigin = "navbar";
 
 
@@ -99,7 +103,7 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   const setNavBarClass = () => {
 
 
-    if (isHome) {
+    if (isClearBg) {
       return scrolled ? "navbar home-navbar active" : "navbar home-navbar"
     } else {
       return scrolled ? "navbar navbar-wht-bg  active" : "navbar navbar-wht-bg"

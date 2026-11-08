@@ -11,9 +11,25 @@
 
 
   .top {
-    flex: 0 0 61%;
+    // flex: 0 0 61%;
+    height: 40rem;
     position: relative;
     overflow: hidden;
+
+    .open-menu,
+    .close-menu {
+      position: absolute;
+      width: 4.4rem;
+      height: 4.4rem;
+      fill: #f2f4f7;
+      cursor: pointer;
+      right: 4rem;
+      top: 4rem;
+      padding: 1rem 1rem;
+      border-radius: 99rem;
+      background: linear-gradient(to bottom, rgba(170, 221, 255, 1) 0%, rgba(50, 158, 230, 1) 100%);
+      z-index: 10;
+    }
 
     .card-header {
       position: absolute;
@@ -106,16 +122,13 @@
       padding: 2.5rem;
     }
 
+    .card-title {
+      margin-bottom: 2rem;
+    }
+
     .excerpt {
       @include lineClamp(3);
     }
   }
 
-
-  .close-menu {
-    right: 3rem;
-    top: 2.1rem;
-  }
-
 }
-

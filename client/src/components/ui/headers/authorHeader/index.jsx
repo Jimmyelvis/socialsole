@@ -17,12 +17,22 @@ export const AuthorHeader = ({ author, date }) => {
     <div className={classes}>
       <Avatar avatar={author && author.avatar} />
 
-      <h3 className="heading-3 author-name">{author && author.name}</h3>
-      {date && <span className="post-date">
-        {dayjs.extend(relativeTime)}
-        {dayjs(date).fromNow()}
-      </span>}
-    
+      <div className="author-time">
+
+        <h3 className="heading-3 author-name">
+          {author && author.name}
+        </h3>
+
+        {
+          date && 
+          <span className="post-date">
+          {dayjs.extend(relativeTime)}
+          {dayjs(date).fromNow()}
+          </span>
+        }
+
+      </div>
+
     </div>
   );
 };

@@ -1,51 +1,615 @@
 .profiles {
   display: grid;
-  margin-top: 12rem;
+  margin-top: 0;
   @include gridTempColumn();
-  padding: 8rem 0;
 
-  .pageheading {
-    text-align: center;
-    grid-column: col-start 1 / col-end 12;
-    justify-self: center;
-    margin-bottom: 3rem;
+  &__hero {
+    grid-column: full-start / full-end;
+    min-height: 69.7rem;
+    position: relative;
+    display: grid;
+    @include gridTempColumn();
+    align-items: center;
+    color: $white;
+    background-position: center;
+    background-size: cover;
+    overflow: hidden;
   }
 
-  .filteredSearch {
-    margin: 2rem auto 6rem auto;
-    height: 5rem;
-    width: 33%;
-    grid-column: col-start 1 / col-end 12;
+  &__hero-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
   }
 
-  .profileItems {
+  &__hero-content {
+    grid-column: col-start 3 / col-end 10;
+    position: relative;
+    z-index: 1;
+    padding: 12rem 0 6rem;
+
+    &__hero-heading {
+      margin: 1.4rem 0 1.8rem;
+      color: $white;
+      font-size: 7.2rem;
+      line-height: 1.08;
+
+      span {
+        color: $lt-orange;
+      }
+    }
+  }
+
+  &__eyebrow,
+  &__section-heading p {
+    margin: 0;
+    color: $alternateblue;
+    font-family: $font-primary;
+    font-size: 2.4rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__intro {
+    max-width: 90rem;
+    margin: 0;
+    color: $white;
+    font-size: 2.8rem;
+  }
+
+  &__stats {
     display: flex;
     flex-wrap: wrap;
-    grid-column: col-start 1 / col-end 12;
-    column-gap: 1rem;
-    row-gap: 2rem;
-    justify-content: center;
+    gap: 4rem;
+    margin: 4rem 0 0;
 
-    .profileCard {
-      width: 100.5rem;
-      height: 37.5rem;
+    .profiles__stat {
+      min-width: 9rem;
+    }
 
-      @include respond(bp-large) {
-        width: 90.5rem;
-      }
+    dd {
+      margin: 0;
+      color: $lt-orange;
+      font-family: $font-display;
+      font-size: 3.8rem;
+      font-weight: bold;
+    }
 
-      @include respond(bp-medium) {
-        width: 65rem;
-        height: auto;
-      }
+    dt {
+      color: $alternateblue;
+      font-size: 2.3rem;
+    }
+  }
 
-      @include respond(bp-small) {
-        width: 100%;
+  &__content {
+    grid-column: center-start / center-end;
+    width: 100%;
+    max-width: 132rem;
+    justify-self: center;
+    padding: 5.6rem 0 8rem;
+  }
+
+  &__featured {
+    margin-bottom: 5.6rem;
+  }
+
+  &__section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 2rem;
+
+    .featured-collectors-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0;
+      font-size: 3.8rem;
+    }
+
+    .featured-collectors-title img {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    p {
+      color: $maintext;
+      font-size: 2rem;
+      font-weight: 400;
+      text-transform: none;
+    }
+  }
+
+  &__featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+
+  &__toolbar {
+    display: grid;
+    grid-template-columns: minmax(20rem, 1fr) auto auto;
+    align-items: center;
+    gap: 1.6rem;
+  }
+
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    min-width: 0;
+    min-height: 4.8rem;
+    padding: 0 1.5rem;
+    background: $white;
+    border: 1px solid rgba($midnightblue, 0.16);
+    border-radius: 0.6rem;
+
+    img {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+
+    input {
+      width: 100%;
+      min-width: 0;
+      padding: 0;
+      color: $maintext;
+      background: transparent;
+      border: 0;
+      font-family: $font-primary;
+      font-size: 1.5rem;
+      outline: 0;
+
+      &::placeholder {
+        color: rgba($maintext, 0.62);
       }
     }
 
-
-  
+    &:focus-within {
+      border-color: $alternateblue;
+      box-shadow: 0 0 0 2px rgba($alternateblue, 0.14);
+    }
   }
 
+  &__sort {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: $maintext;
+    font-size: 1.8rem;
+    white-space: nowrap;
+
+    select {
+      max-width: 19rem;
+      min-height: 4.8rem;
+      padding: 0 3rem 0 1.2rem;
+      color: $midnightblue;
+      background-color: $white;
+      border: 1px solid rgba($midnightblue, 0.16);
+      border-radius: 0.6rem;
+      font-family: $font-primary;
+      font-size: 1.4rem;
+    }
+  }
+
+  &__view-toggle {
+    display: flex;
+    padding: 0.3rem;
+    background: #edf2f6;
+    border-radius: 0.6rem;
+
+    button {
+      min-height: 4.2rem;
+      padding: 0 1.3rem;
+      border: 0;
+      border-radius: 0.4rem;
+      cursor: pointer;
+      font-family: $font-primary;
+      font-size: 1.4rem;
+      color: $maintext;
+      background: transparent;
+
+      &[aria-pressed="true"] {
+        background: linear-gradient(to bottom, rgba(170, 221, 255, 1) 0%, rgba(50, 158, 230, 1) 100%);
+        box-shadow: 1px 16px 40px 0px rgb(0 102 255 / 24%);
+        border: 1px solid rgb(255 255 255 / 56%);
+        color: $white;
+        box-shadow: 0 1px 3px rgba($midnightblue, 0.12);
+      }
+    }
+  }
+
+  &__filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.4rem 2rem;
+    padding: 2.8rem 0;
+    border-bottom: 1px solid rgba($midnightblue, 0.12);
+  }
+
+  &__brand-filters,
+  &__member-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2.8rem;
+
+    .btn {
+      border: 2px solid hsl(0 0% 97% / 1);
+      border-radius: 1.8rem;
+      cursor: pointer;
+      font-size: 1.9rem;
+      white-space: nowrap;
+      padding: 1rem 3rem;
+      background: linear-gradient(0deg, hsl(213 43% 93% / 1) 0%, #f0f2f6 80%);
+      color: $alternateblue;
+
+      &:hover {
+        border-color: rgba($alternateblue, 0.4);
+      }
+
+      &.is-active {
+        background: linear-gradient(to bottom, rgba(170, 221, 255, 1) 0%, rgba(50, 158, 230, 1) 100%);
+        padding: 0.9rem 3rem;
+        font-size: 2rem;
+        letter-spacing: 1px;
+        box-shadow: 1px 16px 40px 0px rgb(0 102 255 / 24%);
+        border: 1px solid rgb(255 255 255 / 56%);
+        color: $white;
+      }
+    }
+  }
+
+  &__filter-label {
+    margin-right: 0.4rem;
+    color: $midnightblue;
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  &__results-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.8rem 0;
+    color: $maintext;
+    font-size: 1.8rem;
+
+    p {
+      margin: 0;
+    }
+
+     &__results-bar .profiles__sort {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    button {
+      padding: 0;
+      color: $alternateblue;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      font-family: $font-primary;
+      font-size: inherit;
+      text-decoration: underline;
+
+      &:disabled {
+        color: rgba($maintext, 0.45);
+        cursor: default;
+      }
+    }
+  }
+
+  &__members {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+
+  &__empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 7rem 2rem;
+    text-align: center;
+
+    h2 {
+      margin: 1.6rem 0 0.8rem;
+      color: $midnightblue;
+      font-family: $font-display;
+      font-size: 2.2rem;
+    }
+
+    p {
+      max-width: 48rem;
+      margin: 0 0 2rem;
+      color: $maintext;
+      font-size: 1.5rem;
+      line-height: 1.5;
+    }
+  }
+
+  &__empty-icon {
+    display: grid;
+    place-items: center;
+    width: 4.8rem;
+    height: 4.8rem;
+    background: rgba($alternateblue, 0.12);
+    border-radius: 50%;
+
+    img {
+      width: 1.3rem;
+      height: 1.3rem;
+    }
+  }
+
+  &__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 3.2rem;
+
+    button {
+      min-width: 3.8rem;
+      min-height: 3.8rem;
+      padding: 0 1rem;
+      color: $maintext;
+      background: transparent;
+      border: 1px solid rgba($midnightblue, 0.15);
+      border-radius: 0.5rem;
+      cursor: pointer;
+      font-family: $font-primary;
+      font-size: 1.3rem;
+
+      &:hover:not(:disabled),
+      &.is-active {
+        color: $white;
+        background: $midnightblue;
+        border-color: $midnightblue;
+      }
+
+      &:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+    }
+
+    span {
+      padding: 0 0.4rem;
+      color: $maintext;
+    }
+  }
+
+  @include respond(bp-large) {
+    &__content {
+      grid-column: col-start 2 / col-end 11;
+    }
+
+    &__members {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__hero-content {
+      grid-column: col-start 2 / col-end 8;
+    }
+  }
+
+  @include respond(bp-medium) {
+    &__hero {
+      min-height: 62rem;
+    }
+
+    &__hero-content {
+      grid-column: col-start 2 / col-end 11;
+    }
+
+    &__content {
+      grid-column: col-start 2 / col-end 11;
+      padding-top: 4rem;
+    }
+
+    &__toolbar {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    &__search {
+      grid-column: 1 / -1;
+    }
+
+    &__featured-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__featured {
+      margin-bottom: 4rem;
+    }
+  }
+
+  @include respond(bp-small) {
+    &__hero {
+      min-height: 58rem;
+      background-position: 58% center;
+    }
+
+    &__hero-content {
+      grid-column: col-start 1 / col-end 12;
+      padding: 12rem 2rem 5rem;
+    }
+
+    &__hero-content h1 {
+      font-size: 4rem;
+    }
+
+    &__intro {
+      max-width: 38rem;
+      font-size: 1.5rem;
+    }
+
+    &__stats {
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    &__stats div {
+      min-width: 8rem;
+    }
+
+    &__stats dd {
+      font-size: 2.3rem;
+    }
+
+    &__stats dt {
+      max-width: 9rem;
+      font-size: 1.2rem;
+    }
+
+    &__content {
+      grid-column: col-start 1 / col-end 12;
+      padding: 3.2rem 1.6rem 5rem;
+    }
+
+    &__section-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    &__toolbar {
+      grid-template-columns: 1fr;
+    }
+
+    &__search {
+      grid-column: auto;
+    }
+
+    &__sort {
+      justify-content: space-between;
+    }
+
+    &__sort select {
+      flex: 1;
+      max-width: none;
+    }
+
+    &__view-toggle {
+      justify-self: start;
+    }
+
+    &__members {
+      grid-template-columns: 1fr;
+    }
+
+    &__filter-bar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__brand-filters {
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    &__member-filters {
+      gap: 0.2rem;
+    }
+
+    &__member-filters button {
+      padding: 0 0.9rem;
+    }
+
+    &__results-bar {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    &__pagination {
+      gap: 0.3rem;
+    }
+
+    &__pagination button {
+      min-width: 3.4rem;
+      min-height: 3.4rem;
+      padding: 0 0.6rem;
+    }
+  }
+}
+
+.featured-collector {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.4rem;
+  min-width: 0;
+  padding: 1.6rem;
+  color: $maintext;
+  background: $white;
+  border: 1px solid rgba($midnightblue, 0.12);
+  border-radius: 0.7rem;
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+
+  &:hover {
+    border-color: rgba($alternateblue, 0.5);
+    transform: translateY(-2px);
+    text-decoration: none;
+  }
+
+  .avatar {
+    width: 7.2rem;
+    height: 7.2rem;
+    overflow: hidden;
+    border-radius: 50%;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0.3rem;
+  }
+
+  &__label {
+    color: $alternateblue;
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+
+  strong {
+    overflow: hidden;
+    color: $midnightblue;
+    font-family: $font-display;
+    font-size: 1.6rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  small {
+    color: $maintext;
+    font-size: 1.6rem;
+  }
+
+  &__action {
+    color: $alternateblue;
+    font-size: 1.7rem;
+    white-space: nowrap;
+  }
+
+  @include respond(bp-small) {
+    grid-template-columns: auto minmax(0, 1fr);
+
+    &__action {
+      display: none;
+    }
+  }
 }

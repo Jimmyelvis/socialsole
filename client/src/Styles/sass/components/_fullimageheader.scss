@@ -1,8 +1,47 @@
 .fullimageheader {
-  height: 53rem;
   overflow: hidden;
   display: flex;
   position: relative;
+  height: 64.9rem;
+  grid-column: full-start / full-end;
+
+  &>*:not(.overlay, img) {
+    z-index: 100;
+  }
+
+  .header-info {
+    max-width: 92rem;
+    padding: 0 2rem;
+    margin: auto;
+    text-align: left;
+
+    .community-eyebrow {
+      margin: 0 0 2.5rem;
+      color: $lt-orange;
+      font-size: 3rem;
+      font-family: $font-heading;
+      letter-spacing: 0.62rem;
+      text-transform: uppercase;
+      font-weight: bold;
+    }
+
+    .full-img-heading {
+      color: $white;
+      font-size: 8.7rem;
+
+    }
+
+    .highlight {
+      color: $alternateblue;
+    }
+
+      .community-hero__intro {
+        margin-top: 1.6rem;
+        color: $lt-orange;
+        font-size: 2.4rem;
+        font-weight: 700;
+      }
+  }
 
   img {
     object-fit: cover;
@@ -13,5 +52,5 @@
     height: 100%;
   }
 
-  @include overlay
+  @include overlay(rgb(0 0 0 / 50%));
 }
