@@ -7,6 +7,11 @@ import { DashboardHeader } from "../components/DashboardHeader";
 import { DashboardView } from "../components/DashBoardView";
 import Spinner from "components/common/Spinner";
 import { useDocumentTitle } from "hooks/useDocumentTitle";
+import { FullImageHeader } from "components/ui/headers/fullImageHeader";
+import { Saved_lists_widget } from "../components/widgets/Saved_lists_widget";
+import { Who_to_follow_widget } from "../components/widgets/Who_to_follow_widget";
+import { Recent_activity_widget } from "../components/widgets/Recent_activity_widget";
+import { Filter_section } from "../components/Filter_section";
 
 const Dashboard = ({ getCurrentProfile, deleteAccount, getFriends, auth, profile: { profile, loading, friends } }) => {
   /* State Variables */
@@ -20,31 +25,47 @@ const Dashboard = ({ getCurrentProfile, deleteAccount, getFriends, auth, profile
   }, []);
 
   useEffect(() => {
-
     if (profile) {
       getFriends();
     }
-
   }, [profile]);
 
   const onDeleteClick = (e) => {
     deleteAccount();
   };
 
-
-
+  console.log(profile);
   return (
     <div className="dashboard ">
       {loading && profile === null ? (
         <Spinner />
       ) : (
         <React.Fragment>
-          <DashboardHeader profile={profile} loading={loading} user={user} friends={friends}  />
+          <FullImageHeader
+            image={profile?.profilephoto || "/path/to/your/image.jpg"}
+            variant="dashboard"
+            overlay={false}
+          />
+
+          <DashboardHeader
+            profile={profile}
+            loading={loading}
+            user={user}
+            friends={friends}
+          />
 
           <Dashboardtabs setCurrentView={(currentView) => setCurrentView(currentView)} />
-          <DashboardView currentView={currentView} profile={profile} loading={loading} user={user} />
-          
-          
+
+          <Filter_section setCurrentView={(currentView) => setCurrentView(currentView)} />
+          <DashboardView
+            currentView={currentView}
+            profile={profile}
+            loading={loading}
+            user={user}
+          />
+          <Saved_lists_widget />
+          <Who_to_follow_widget />
+          <Recent_activity_widget />
         </React.Fragment>
       )}
     </div>

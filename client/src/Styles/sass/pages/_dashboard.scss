@@ -1,8 +1,8 @@
 .dashboard {
-  margin-top: 16rem;
+  // margin-top: 16rem;
   height: auto;
   display: grid;
-  grid-template-rows: 33.9rem 9.6rem;
+  // grid-template-rows: 33.9rem 9.6rem;
   // grid-auto-rows: 71.9rem;
   row-gap: 6rem;
   position: relative;
@@ -20,7 +20,7 @@
   }
 
   // Cards used in this component
-  
+
   .time-line-card {
     margin-bottom: 1rem;
     display: flex;
@@ -168,7 +168,7 @@
 
   }
 
-  .saved-items-card{
+  .saved-items-card {
     margin-bottom: 1rem;
     display: flex;
     flex-direction: column;
@@ -179,7 +179,7 @@
       width: 100%;
     }
 
-   & > .author {
+    &>.author {
       height: 3.4rem;
       margin-top: 2.5rem;
       display: flex;
@@ -244,7 +244,8 @@
       }
     }
 
-    .post-content, .sneaker-content {
+    .post-content,
+    .sneaker-content {
       height: 30rem;
     }
 
@@ -269,7 +270,7 @@
         }
       }
     }
-   
+
     .article-content {
       position: relative;
       height: 100%;
@@ -285,62 +286,62 @@
         top: 5rem;
         left: 3.2rem;
         z-index: 200;
-  
+
         @include respond(bp-medium) {
           gap: 1.5rem;
           width: 90%;
           margin-top: 4rem;
         }
-  
+
         .avatar-holder {
           display: flex;
           align-items: center;
-  
+
           .avatar {
             width: 6rem;
             height: 6rem;
           }
         }
-  
+
         .info {
           padding: 0;
           display: flex;
           flex-direction: column;
           justify-content: center;
           flex-basis: 60%;
-  
+
           .title {
             color: $white;
             font-size: 1.9rem;
             margin-bottom: 1rem;
             @include lineClampAlt(2, 2.2rem);
-  
+
             @include respond(bp-medium) {
               @include lineClampAlt(1, 2.2rem);
               margin-bottom: 0.5rem;
             }
-  
+
           }
-  
+
           .name-date {
             font-size: 1.9rem;
             margin-right: 0.5rem;
-  
+
             @include respond(bp-medium) {
               font-size: 1.7rem;
             }
           }
-  
+
           .name {
             color: $white;
           }
-  
+
           .date {
             color: $lt-orange;
           }
         }
       }
-  
+
 
       .card-OverlayType {
         height: 100%;
@@ -374,7 +375,7 @@
           color: $white;
           margin-bottom: 1.5rem;
 
-          a{
+          a {
             color: $ltpowderblue;
             @include lineClamp(2);
           }
@@ -455,10 +456,12 @@
   }
 
   .dashboard-header {
-    grid-column: col-start 2 / col-end 11;
+    grid-column: col-start 2/col-end 11;
     display: grid;
     grid-template-columns: 40% 60%;
-    padding: 0 3rem;
+    padding: 7rem 3rem;
+    margin-top: -24rem;
+    z-index: 200;
 
     @include respond(bp-medium) {
       grid-template-columns: 1fr;
@@ -474,11 +477,11 @@
       height: 100%;
       place-items: center;
       place-content: center;
-    
+
       @include respond(bp-medium) {
         padding: 3rem 0;
       }
-    
+
       .avatar {
         width: 20rem;
         height: 20rem;
@@ -488,7 +491,7 @@
         border: 11px solid rgb(236 225 225 / 45%);
         border: 6px solid rgba(236, 225, 225, 0.45);
         box-sizing: content-box;
-    
+
         @include respond(bp-medium) {
           width: 15rem;
           height: 15rem;
@@ -496,55 +499,55 @@
         }
       }
     }
-    
+
     .right {
       display: flex;
       flex-direction: column;
       justify-content: center;
-    
+
       @include respond(bp-medium) {
         align-items: center;
       }
-    
+
       .heading-2 {
         font-size: 5.8rem;
         margin-bottom: 3rem;
-    
+
         @include respond(bp-medium) {
           font-size: 3.8rem;
         }
-    
+
         a {
           color: $alternateblue;
         }
       }
-    
+
       .followers {
         display: flex;
         align-items: center;
-    
+
         @include respond(bp-tiny) {
           justify-content: center;
           flex-wrap: wrap;
         }
-    
+
         .avatars {
           display: flex;
-    
+
           @include respond(bp-tiny) {
             flex-basis: 100%;
             margin: 2rem auto;
             display: flex;
             justify-content: center;
           }
-    
+
           .follower {
             margin-right: -2rem;
-    
+
             @include respond(bp-tiny) {
               margin-right: 0;
             }
-    
+
             .avatar {
               width: 6.1rem;
               height: 6.1rem;
@@ -553,12 +556,12 @@
             }
           }
         }
-    
+
         .heading-3 {
           font-size: 3rem;
           margin-left: 5rem;
           cursor: pointer;
-    
+
           @include respond(bp-tiny) {
             flex-basis: 100%;
             margin: 0 auto;
@@ -566,9 +569,9 @@
           }
         }
       }
-    
+
     }
-    
+
 
   }
 
@@ -579,17 +582,17 @@
     align-items: center;
     gap: 11rem;
     padding: 0 4rem;
-  
+
     @include respond (bp-large) {
       gap: 8%;
     }
-  
+
     // @include respond(bp-tiny) {
     //   grid-column: center-start / center-end;
     // }
-  
-  
-  
+
+
+
     .link {
       list-style: none;
       font-size: 3rem;
@@ -598,50 +601,50 @@
       font-family: $font-display;
       text-align: center;
       cursor: pointer;
-  
+
       @include respond (bp-smallest) {
         font-size: 2.4rem;
       }
-  
+
       a {
         color: inherit;
         font-size: inherit;
       }
     }
-  
+
     .active {
       color: $alternateblue;
     }
-  
+
     .extra-menu-icon {
       width: 3rem;
       height: 3rem;
       display: block;
       fill: $midnightblue;
       cursor: pointer;
-  
+
       @include respond(bp-smallest) {
         width: 2.3rem;
         height: 2.3rem;
       }
-  
-  
+
+
     }
-  
+
   }
-  
+
   .dash-view {
     grid-column: col-start 2/col-end 11;
     display: grid;
     @include gridTempColumn;
-  
+
     .saved-content {
       grid-column: full-start / full-end;
       display: grid;
       @include gridTempColumn;
       // grid-auto-rows: 42rem;
       column-gap: 2rem;
-  
+
       .side-bar {
         grid-column: full-start/col-end 3;
         padding: 6rem 2.5rem;
@@ -668,12 +671,12 @@
               font-size: 2.2rem;
               color: $midnightblue;
               transition: all 300ms linear;
-    
+
               &:hover {
                 color: $alternateblue;
               }
             }
-    
+
             .field-group {
               margin-bottom: 0;
               width: 20rem;
@@ -694,11 +697,11 @@
           }
 
         }
-  
+
         .lists {
           display: flex;
           flex-direction: column;
-  
+
           li {
             margin-bottom: 2rem;
             cursor: pointer;
@@ -709,7 +712,8 @@
 
             h3 {
               grid-column: 1 / 2;
-              font-weight: 600;    grid-column: 1 / 2;
+              font-weight: 600;
+              grid-column: 1 / 2;
             }
 
             .icon-trash {
@@ -728,14 +732,14 @@
           }
         }
       }
-  
+
       .list-items {
         grid-column: col-start 4 / -1;
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 1rem;
         gap: 1rem;
-  
+
         .time-line-card {
           height: 60rem;
         }
@@ -743,15 +747,15 @@
     }
   }
 
- 
-  
+
+
 
 
   /* add an empty element with position: absolute, height: 0 and bottom: 0 to the grid container */
-.empty-element {
-  position: absolute;
-  height: 0;
-  bottom: 0;
+  .empty-element {
+    position: absolute;
+    height: 0;
+    bottom: 0;
   }
 
 }
@@ -795,5 +799,3 @@
   }
 
 }
-
-

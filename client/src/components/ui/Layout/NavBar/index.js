@@ -37,7 +37,7 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   const location = useLocation();
   const isClearBg = (() => {
     return location.pathname === "/" || location.pathname === "/allsneakers" || location.pathname === "/allposts"
-    || location.pathname === "/profiles"
+    || location.pathname === "/profiles"  || location.pathname === "/dashboard"
     ;
   })();
 
