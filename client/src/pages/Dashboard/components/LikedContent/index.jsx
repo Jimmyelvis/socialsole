@@ -35,6 +35,7 @@ const Liked_Content = ({
           profile && yourLikes && yourLikes.map((liked) => {
             return (
               <TimelineCard 
+                key={`${liked.type}-${liked._id}`}
                 _id={liked._id}
                 user={liked.user}
                 model={liked.model}

@@ -117,9 +117,10 @@ export const getProfileByUserId = (userId) => dispatch => {
 };
 
 // Get profile by handle
+// Returns the request promise so callers can tell when the timeline has finished loading.
 export const getTimeline = (timeline) => dispatch => {
   // dispatch(setProfileLoading());
-  axios
+  return axios
     .post(`/api/profile/timeline`, timeline )
     .then(res =>
       dispatch({

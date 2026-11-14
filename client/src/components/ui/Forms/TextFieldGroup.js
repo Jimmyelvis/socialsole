@@ -18,6 +18,7 @@ const TextFieldGroup = ({
   iconClassname,
   iconClickFunction,
   iconPosition,
+  ariaLabel, // optional accessible name for inputs that have no visible <label>
   ...rest
 }) => {
 
@@ -51,6 +52,7 @@ const TextFieldGroup = ({
         placeholder={placeholder}
         disabled={disabled}
         name={name}
+        aria-label={ariaLabel}
       />
     </div>
     );
@@ -67,6 +69,7 @@ const TextFieldGroup = ({
           placeholder={placeholder}
           disabled={disabled}
           name={name}
+          aria-label={ariaLabel}
       />
       </div>
     );

@@ -26,7 +26,9 @@ export const addPost = (postData, history) => dispatch => {
       type: ADD_POST,
       payload: res.data
     },
-    history.push(`/post/${res.data._id}`)
+
+    console.log(res.data)
+    // history.push(`/post/${res.data._id}`)
   )
   )
   .catch(err =>

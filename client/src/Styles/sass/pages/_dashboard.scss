@@ -1,22 +1,61 @@
+// Design colors for the dashboard that are not part of the shared palette
+// (the lighter blue and gold accents reuse $alternateblue / $lt-orange).
+$dashboard-navy: #0d3291;
+$dashboard-border: #e9eaee;
+
+// Vertical gap between the stacked sections, and how far the profile panel overlaps the banner
+$dashboard-gap: 4.7rem;
+$banner-overlap: 14.7rem;
+
+// Visible keyboard focus ring for the dashboard's Button-based controls (.btn removes the default outline)
+@mixin dashboard-focus {
+  &:focus-visible {
+    outline: 0.3rem solid $alternateblue;
+    outline-offset: 0.3rem;
+  }
+}
+
 .dashboard {
-  // margin-top: 16rem;
   height: auto;
   display: grid;
-  // grid-template-rows: 33.9rem 9.6rem;
-  // grid-auto-rows: 71.9rem;
-  row-gap: 6rem;
+  row-gap: $dashboard-gap;
   position: relative;
 
   @include gridTempColumn;
   margin-bottom: 6rem;
 
   @include respond(bp-medium) {
-    grid-template-rows: max-content 9.6rem;
-
     &>* {
       grid-column: center-start / center-end !important;
     }
 
+    // Keep the banner full-bleed on small screens; the rule above would confine it to the center columns.
+    &>.dashboard-banner {
+      grid-column: full-start / full-end !important;
+    }
+  }
+
+  // Banner photo (FullImageHeader). The base .fullimageheader styles set its height and full-width column.
+  .dashboard-banner {
+    height: 37.9rem;
+
+    // The base rule gives the photo no width, so wide images would not fill the banner
+    img {
+      width: 100%;
+      object-position: center;
+    }
+
+    @include respond(bp-large) {
+      height: 46rem;
+    }
+
+    @include respond(bp-medium) {
+      height: 36rem;
+    }
+
+    @include respond(bp-small) {
+      height: 30rem;
+    }
   }
 
   // Cards used in this component
@@ -455,124 +494,882 @@
     }
   }
 
+  /*
+    Profile summary panel (frosted). It is pulled up over the banner with a
+    negative top margin: the overlap shown in the design plus the grid row-gap
+    that would otherwise sit between the banner and the panel.
+  */
   .dashboard-header {
-    grid-column: col-start 2/col-end 11;
-    display: grid;
-    grid-template-columns: 40% 60%;
-    padding: 7rem 3rem;
-    margin-top: -24rem;
+    grid-column: col-start 2 / col-end 11;
     z-index: 200;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    column-gap: 4.1rem;
+    margin-top: -($banner-overlap + $dashboard-gap);
+    padding: 4rem 12.9rem;
+    border-radius: 1.2rem;
 
+    // Below ~1200px the root font shrinks, so the wide side padding is trimmed
+    @include respond(bp-largest) {
+      padding: 4rem 6rem;
+    }
+
+    @include respond(bp-large) {
+      padding: 3.6rem 5rem;
+    }
+
+    // Stacked and centered on tablets/phones
     @include respond(bp-medium) {
       grid-template-columns: 1fr;
-      padding: 2rem;
+      justify-items: center;
+      row-gap: 2.4rem;
+      padding: 3rem 2rem;
+      text-align: center;
     }
 
-    @include respond(bp-tiny) {
-      padding-bottom: 6rem;
-    }
+    &__avatar .avatar {
+      z-index: auto;
+      box-sizing: content-box;
+      width: 17.9rem;
+      height: 17.9rem;
+      // Translucent ring around the photo
+      border: 1rem solid rgb(255 255 255 / 45%);
 
-    .left {
-      display: flex;
-      height: 100%;
-      place-items: center;
-      place-content: center;
+      img {
+        width: 100%;
+      }
 
       @include respond(bp-medium) {
-        padding: 3rem 0;
-      }
-
-      .avatar {
-        width: 20rem;
-        height: 20rem;
-        border-radius: 50%;
-        overflow: hidden;
-        margin-right: 5rem;
-        border: 11px solid rgb(236 225 225 / 45%);
-        border: 6px solid rgba(236, 225, 225, 0.45);
-        box-sizing: content-box;
-
-        @include respond(bp-medium) {
-          width: 15rem;
-          height: 15rem;
-          margin-right: 0;
-        }
+        width: 15rem;
+        height: 15rem;
+        border-width: 0.7rem;
       }
     }
 
-    .right {
+    &__info {
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      gap: 2.2rem;
+      min-width: 0;
 
       @include respond(bp-medium) {
         align-items: center;
       }
-
-      .heading-2 {
-        font-size: 5.8rem;
-        margin-bottom: 3rem;
-
-        @include respond(bp-medium) {
-          font-size: 3.8rem;
-        }
-
-        a {
-          color: $alternateblue;
-        }
-      }
-
-      .followers {
-        display: flex;
-        align-items: center;
-
-        @include respond(bp-tiny) {
-          justify-content: center;
-          flex-wrap: wrap;
-        }
-
-        .avatars {
-          display: flex;
-
-          @include respond(bp-tiny) {
-            flex-basis: 100%;
-            margin: 2rem auto;
-            display: flex;
-            justify-content: center;
-          }
-
-          .follower {
-            margin-right: -2rem;
-
-            @include respond(bp-tiny) {
-              margin-right: 0;
-            }
-
-            .avatar {
-              width: 6.1rem;
-              height: 6.1rem;
-              box-shadow: 2px 2px 5px 0px rgba(0, 0, 0, 0.3);
-              border: 2px solid rgb(255 255 255 / 41%);
-            }
-          }
-        }
-
-        .heading-3 {
-          font-size: 3rem;
-          margin-left: 5rem;
-          cursor: pointer;
-
-          @include respond(bp-tiny) {
-            flex-basis: 100%;
-            margin: 0 auto;
-            text-align: center;
-          }
-        }
-      }
-
     }
 
+    &__title {
+      margin: 0;
+      font-size: 4.1rem;
+      color: $dashboard-navy;
 
+      // The user's first name, accented in blue
+      .profilename {
+        color: $alternateblue;
+      }
+
+      @include respond(bp-medium) {
+        font-size: 3.4rem;
+      }
+    }
+
+    &__followers {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+
+      @include respond(bp-medium) {
+        justify-content: center;
+      }
+    }
+
+    // Overlapping follower avatars
+    &__avatars {
+      display: flex;
+      // Offsets the last avatar's negative margin so it does not cover the summary text
+      padding-right: 1.2rem;
+
+      .avatar {
+        z-index: auto;
+        box-sizing: content-box;
+        width: 6.6rem;
+        height: 6.6rem;
+        margin-right: -1.2rem;
+        border: 2px solid rgb(255 255 255 / 70%);
+        box-shadow: 2px 2px 5px 0 rgb(0 0 0 / 20%);
+
+        img {
+          width: 100%;
+        }
+      }
+    }
+
+    // "& N more followers": a Button when it opens the followers modal, a paragraph otherwise.
+    // The properties below undo the default .btn look so it reads as gold text.
+    &__summary {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: $alternateblue;
+      font-family: $font-primary;
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-align: left;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      @include dashboard-focus;
+    }
+
+    &__stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 0;
+      padding: 1.6rem 0 0;
+      list-style: none;
+      border-top: 1px solid $dashboard-border;
+
+      @include respond(bp-medium) {
+        justify-content: center;
+        row-gap: 1.2rem;
+      }
+    }
+
+    &__stat {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0 1.7rem;
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      // Divider between stats
+      &:not(:first-child) {
+        border-left: 1px solid $dashboard-border;
+      }
+
+      img {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      strong {
+        color: $dashboard-navy;
+        font-size: 2rem;
+        font-weight: 800;
+      }
+
+      span {
+        color: $alternateblue;
+        font-size: 2rem;
+      }
+
+      @include respond(bp-medium) {
+        padding: 0 1.4rem;
+
+        &:first-child {
+          padding-left: 1.4rem;
+        }
+      }
+    }
+  }
+
+  /*
+    Quick actions. The shared Button supplies the gradient variants; this block
+    sets the size, icon layout and the shadows from the design. The extra
+    specificity beats the .btn:link rules, which force inline-block on links.
+  */
+  .dashboard-actions {
+    grid-column: col-start 2 / col-end 11;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.8rem;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      min-height: 5rem;
+      padding: 0 2.4rem;
+      border: 0;
+      border-radius: 0.8rem;
+      color: $white;
+      font-family: $font-primary;
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 2rem;
+      letter-spacing: 0;
+
+      img {
+        width: 1.6rem;
+        height: 1.6rem;
+      }
+
+      &:hover {
+        transform: translateY(-0.2rem);
+      }
+
+      @include dashboard-focus;
+    }
+
+    .btn-lightblue {
+      background: linear-gradient(180deg, #99d5ff 0%, #006ff7 100%);
+      box-shadow: 0 0 0 1px rgb(0 102 255 / 20%), 0 1.6rem 4rem rgb(0 102 255 / 28%);
+    }
+
+    .btn-darkblue {
+      background: linear-gradient(180deg, #0f44cb 0%, #0f255e 100%);
+      box-shadow: 0 0 0 1px #092367, 0 1.6rem 4rem rgb(5 27 84 / 42%);
+    }
+
+    @include respond(bp-small) {
+      gap: 1rem;
+
+      .btn {
+        flex: 1 1 calc(50% - 1rem);
+        padding: 0 1.2rem;
+      }
+    }
+  }
+
+  /*
+    Tabs and timeline controls panel. The tabs and chips are Button components,
+    so their default .btn padding/background/shadow are reset here.
+  */
+  .dashboard-toolbar {
+    grid-column: col-start 2 / col-end 11;
+    padding: 2.1rem 11.5rem 0;
+    border-radius: 1.6rem;
+    box-shadow: 0 0.4rem 3rem rgb(16 24 40 / 8%);
+
+    @include respond(bp-largest) {
+      padding: 2rem 4rem 0;
+    }
+
+    @include respond(bp-medium) {
+      padding: 1.6rem 1.6rem 0;
+    }
+
+    &__tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 3rem;
+      border-bottom: 1px solid $dashboard-border;
+    }
+
+    &__tab {
+      position: relative;
+      padding: 0 0 1.2rem;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: #7bcaff;
+      font-family: $font-primary;
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 2rem;
+      letter-spacing: 0;
+
+      &:hover {
+        color: $alternateblue;
+      }
+
+      // Active tab: gold label with a blue underline that sits on the divider
+      &.is-active {
+        color: $lt-orange;
+
+        &::after {
+          content: "";
+          position: absolute;
+          right: 0;
+          bottom: -1px;
+          left: 0;
+          height: 2px;
+          background: #2f5fe0;
+        }
+      }
+
+      @include dashboard-focus;
+    }
+
+    &__controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.6rem;
+      padding: 2.1rem 0 2.4rem;
+    }
+
+    // Timeline search: TextFieldGroup with its icon, restyled as a pill
+    &__search {
+      flex: 0 1 29rem;
+      min-width: 20rem;
+
+      @include respond(bp-medium) {
+        flex-basis: 100%;
+      }
+
+      .field-group-with-icon {
+        margin: 0;
+      }
+
+      .inputField-icon {
+        left: 1.6rem;
+        width: 1.6rem;
+        height: 1.6rem;
+        cursor: default;
+      }
+
+      .form-control {
+        padding: 1.1rem 1.6rem 1.1rem 4.4rem;
+        border: 1px solid transparent;
+        border-radius: 99rem;
+        background-color: #f3f5f9;
+        box-shadow: none;
+        color: $dashboard-navy;
+        font-family: $font-primary;
+        font-size: 1.4rem;
+
+        &::placeholder {
+          color: #9ca3af;
+        }
+
+        &:focus {
+          border-color: $alternateblue;
+          background-color: $white;
+        }
+      }
+    }
+
+    // Segmented "All / Posts / Sneakers / Articles" control
+    &__types {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 0.4rem;
+      border-radius: 99rem;
+      background: #eef1f7;
+
+      @include respond(bp-small) {
+        justify-content: center;
+      }
+    }
+
+    &__type {
+      padding: 0.9rem 2.2rem;
+      border: 0;
+      border-radius: 99rem;
+      background: none;
+      box-shadow: none;
+      color: $dashboard-navy;
+      font-family: $font-primary;
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.6rem;
+      letter-spacing: 0;
+
+      &.is-active {
+        background: $white;
+        box-shadow: 0 1px 2px rgb(16 24 40 / 8%);
+        color: $alternateblue;
+      }
+
+      @include dashboard-focus;
+    }
+
+    // "Sort by:" pill wrapping the shared SelectListGroup
+    &__sort {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0 1rem 0 1.6rem;
+      border: 1px solid $dashboard-border;
+      border-radius: 99rem;
+      color: $dashboard-navy;
+      font-size: 1.3rem;
+      font-weight: 600;
+
+      .form-group {
+        margin: 0;
+      }
+
+      select.form-control {
+        width: auto;
+        height: auto;
+        min-height: 0;
+        padding: 1rem 0.4rem;
+        border: 0;
+        background-color: transparent;
+        box-shadow: none;
+        color: $alternateblue;
+        font-family: $font-primary;
+        font-size: 1.3rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    }
+
+    // Reset-filters icon button
+    &__reset {
+      display: grid;
+      place-items: center;
+      width: 4rem;
+      height: 4rem;
+      padding: 0;
+      border: 1px solid $dashboard-border;
+      border-radius: 0.8rem;
+      background: none;
+      box-shadow: none;
+
+      img {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+
+      @include dashboard-focus;
+    }
+  }
+
+  /*
+    Content area. Both columns are children of this grid, which itself sits on
+    the page's named lines (col-start 2 / col-end 11 = 10 of the 12 columns).
+    The sidebar column only exists while the timeline tab is shown.
+  */
+  .dashboard-body {
+    grid-column: col-start 2 / col-end 11;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 2.3rem;
+
+    &--with-sidebar {
+      grid-template-columns: minmax(0, 1fr) 34.9rem;
+
+      @include respond(bp-large) {
+        grid-template-columns: minmax(0, 1fr) 28rem;
+      }
+
+      // The sidebar moves below the feed on tablets/phones
+      @include respond(bp-medium) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  .dashboard-feed {
+    min-width: 0;
+  }
+
+  .dashboard-sidebar {
+    display: grid;
+    align-content: start;
+    gap: 1.8rem;
+    min-width: 0;
+  }
+
+  /* Sidebar widgets: Saved Lists, Who to follow, Recent Activity */
+  .dashboard-widget {
+    padding: 1.7rem;
+    border-radius: 1.6rem;
+    box-shadow: 0 0.4rem 3rem rgb(16 24 40 / 8%);
+
+    &__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+
+    // Dashboard-scoped size for the heading-2 class (the global scale is left alone)
+    &__title {
+      margin: 0;
+      color: $alternateblue;
+      font-size: 2.2rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    // "View all": a link (Who to follow) or a text-style Button (Saved Lists)
+    &__link {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      box-shadow: none;
+      color: $dashboard-navy;
+      font-family: $font-primary;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      cursor: pointer;
+
+      &:hover {
+        color: $alternateblue;
+        text-decoration: underline;
+      }
+
+      @include dashboard-focus;
+    }
+
+    &__list {
+      display: grid;
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      min-width: 0;
+
+      .avatar {
+        z-index: auto;
+        flex: 0 0 auto;
+        width: 3.2rem;
+        height: 3.2rem;
+
+        img {
+          width: 100%;
+        }
+      }
+    }
+
+    // List thumbnail (saved lists have no photo, so it shows the list icon)
+    &__thumb {
+      display: grid;
+      flex: 0 0 3.8rem;
+      place-items: center;
+      width: 3.8rem;
+      height: 3.8rem;
+      border-radius: 0.6rem;
+      background: #eef6ff;
+
+      img {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    &__details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &__name {
+      display: block;
+      margin: 0;
+      color: $dashboard-navy;
+      font-family: $font-primary;
+      font-size: 1.5rem;
+      font-weight: 600;
+      @include textOverFlowEllipsis;
+    }
+
+    &__meta {
+      margin: 0.2rem 0 0;
+      color: $lt-orange;
+      font-size: 1.2rem;
+    }
+
+    &__empty {
+      margin: 0 0 0.4rem;
+      color: #728fae;
+      font-size: 1.4rem;
+    }
+
+    // Recent activity line: bold name, then the action text in the light blue
+    &__activity {
+      flex: 1;
+      min-width: 0;
+      margin: 0;
+      color: $alternateblue;
+      font-size: 1.25rem;
+      line-height: 1.4;
+
+      .dashboard-widget__name {
+        display: inline;
+        color: $dashboard-navy;
+        font-size: inherit;
+        font-weight: 700;
+        white-space: normal;
+      }
+    }
+
+    &__detail {
+      overflow-wrap: anywhere;
+    }
+
+    time {
+      flex: 0 0 auto;
+      color: $lt-orange;
+      font-size: 1.2rem;
+    }
+
+    // Full-width call to action (Create New List / View all activity)
+    &__cta {
+      width: 100%;
+      min-height: 3.6rem;
+      margin-top: 1.8rem;
+      padding: 0 1.6rem;
+      border-radius: 0.8rem;
+      box-shadow: 0 0 0 1px rgb(0 102 255 / 20%);
+      font-family: $font-primary;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 0;
+
+      @include dashboard-focus;
+    }
+
+    // Small pill Follow button
+    &__follow {
+      flex: 0 0 auto;
+      min-height: 2.5rem;
+      padding: 0 1.4rem;
+      border-radius: 99rem;
+      box-shadow: none;
+      font-family: $font-primary;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0;
+
+      &:disabled {
+        opacity: 0.7;
+        cursor: default;
+      }
+
+      @include dashboard-focus;
+    }
+  }
+
+  /* Empty / unavailable states shared by the timeline and notifications views */
+  .timeline-empty {
+    width: 100%;
+    padding: 4rem 2rem;
+    border-radius: 0.8rem;
+    background: $white;
+    box-shadow: 0 0.4rem 3rem rgb(16 24 40 / 8%);
+    text-align: center;
+
+    h3 {
+      margin: 0 0 1rem;
+      font-size: 2.4rem;
+    }
+
+    p {
+      max-width: 44rem;
+      margin: 0 auto 2rem;
+      color: #728fae;
+      font-size: 1.5rem;
+      line-height: 1.5;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /*
+    Timeline feed cards (Timeline and Liked tabs). Scoped to .timeline-entries
+    so the same TimelineCard keeps its original look in the Saved Lists view.
+    Selectors are long on purpose: they must beat the older .time-line-card
+    rules at the top of this file.
+  */
+  .time-line-card__tag {
+    display: none;
+  }
+
+  .timeline-entries {
+    padding: 0;
+    gap: 1.1rem;
+    align-items: stretch;
+
+    .time-line-card {
+      width: calc(50% - 0.55rem);
+      // Fixed card height from the design; small screens let the content decide
+      min-height: 46.1rem;
+      margin-bottom: 0;
+      padding: 2.4rem 4rem 3.4rem;
+      border-radius: 0.8rem;
+      box-shadow: 0 0.4rem 3rem rgb(16 24 40 / 10%);
+
+      @include respond(bp-largest) {
+        padding: 2rem 2.4rem 2.8rem;
+      }
+
+      @include respond(bp-medium) {
+        width: 100%;
+        min-height: 0;
+        padding: 2rem 2.4rem 2.8rem;
+      }
+
+      // Author on the left, content-type tag on the right
+      .time-line-card__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.6rem;
+      }
+
+      .author {
+        flex: 1;
+        align-items: center;
+        gap: 1.4rem;
+        width: auto;
+        height: auto;
+        min-width: 0;
+        margin-top: 0;
+
+        .avatar-holder {
+          flex-basis: auto;
+          padding: 0;
+
+          .avatar {
+            z-index: auto;
+            width: 5rem;
+            height: 5rem;
+
+            img {
+              width: 100%;
+            }
+          }
+        }
+
+        .info {
+          min-width: 0;
+
+          .title {
+            // Resets the padding/line-height the older rules add on small screens (they leave a gap under the title)
+            display: block;
+            margin: 0 0 0.2rem;
+            padding-bottom: 0;
+            color: #005094;
+            font-size: 1.8rem;
+            line-height: 1.3;
+            @include textOverFlowEllipsis;
+          }
+
+          .name-date {
+            margin: 0;
+            font-size: 1.4rem;
+            @include textOverFlowEllipsis;
+
+            .name {
+              color: #7bcaff;
+            }
+
+            .separator,
+            .date {
+              color: #ffbe74;
+            }
+          }
+        }
+      }
+
+      .time-line-card__tag {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 auto;
+        padding: 0.5rem 2.3rem;
+        border-radius: 0.8rem;
+        color: $white;
+        filter: drop-shadow(0 0.4rem 0.45rem rgb(0 0 0 / 10%));
+        font-family: $font-display;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+
+        &--post {
+          background: linear-gradient(180deg, #ffd99f 10.6%, #f39c19 105%);
+        }
+
+        &--sneaker {
+          background: linear-gradient(180deg, #99d5ff 0%, #006ff7 100%);
+        }
+
+        &--article {
+          background: linear-gradient(180deg, #0f44cb 0%, #0f255e 100%);
+        }
+      }
+
+      .card-content {
+        margin-top: 1.8rem;
+
+        // Post: header image, then the text
+        .post {
+          & > * {
+            width: 100%;
+            margin: 0;
+          }
+
+          .header-image {
+            height: 16.7rem;
+            margin-bottom: 2.6rem;
+
+            img {
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+            }
+          }
+
+          .text {
+            color: #728fae;
+            font-family: $font-primary;
+            font-size: 1.6rem;
+            line-height: 2.2rem;
+          }
+        }
+
+        // Sneaker / article: photo card with the text over a dark gradient
+        .card-OverlayType {
+          height: auto;
+          border-radius: 0.8rem;
+          overflow: hidden;
+        }
+
+        .info {
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;
+          padding: 0 2.4rem 2.4rem;
+
+          .model {
+            margin-bottom: 0.4rem;
+            font-size: 2.4rem;
+          }
+
+          .colorway {
+            margin-bottom: 0.4rem;
+            font-size: 1.8rem;
+          }
+
+          .year {
+            font-size: 1.4rem;
+          }
+        }
+      }
+    }
   }
 
   .dashboard-tabs {

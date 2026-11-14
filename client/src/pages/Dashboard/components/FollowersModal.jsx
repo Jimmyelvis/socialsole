@@ -10,7 +10,7 @@ export const FollowersModal = ({
 
     return followers.map((follower, index) => {
       return (
-        <div className="follower" key={follower.email}>
+        <div className="follower" key={follower._id}>
           <Avatar avatar={follower.user.avatar} />
 
           <h3 className="heading-3">

@@ -1,5 +1,14 @@
 import className from 'classnames';
+import { Link } from 'react-router-dom';
 
+/**
+ * Shared button.
+ *
+ * Optional `to` prop: when provided the component renders a react-router <Link>
+ * with the same button classes instead of a <button>. Use it for navigation that
+ * should look like a button, so a <button> is never nested inside a link.
+ * Without `to` the behavior is unchanged.
+ */
 export const Button = ({
   children,
   primary,
@@ -10,6 +19,7 @@ export const Button = ({
   danger,
   outline,
   rounded,
+  to,
   ...rest
 }) => {
   const classes = className(
@@ -22,6 +32,14 @@ export const Button = ({
     },
     rest.className
   );
+
+  if (to) {
+    return (
+      <Link {...rest} to={to} className={classes}>
+        {children}
+      </Link>
+    );
+  }
 
   return (
     <button {...rest} className={classes}>

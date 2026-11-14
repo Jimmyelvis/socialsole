@@ -27,12 +27,14 @@ const CreatePost = ({
   profile: { profile },
 }) => {
   const navigate = useNavigate();
-  const { headerimage, headline, text, tags } = useState({
+  const [values, setValues] = useState({
     headerimage: "",
     headline: "",
     text: "",
     tags: "",
   });
+
+  const { headerimage, headline, text, tags } = values;
 
   useDocumentTitle("Create A New Post");
 
@@ -71,8 +73,8 @@ const CreatePost = ({
 
     window.cloudinary.openUploadWidget(Widgetsetting(), (error, result) => {
       if (result && result.event === "success") {
-        setState({
-          ...state,
+        setValues({
+          ...values,
           headerimage: result.info.url,
         });
       }
@@ -80,15 +82,15 @@ const CreatePost = ({
   };
 
   const onChange = (e) => {
-    setState({
-      ...state,
+    setValues({
+      ...values,
       [e.target.name]: e.target.value,
     });
   };
 
   const handleChange = (value) => {
-    setState({
-      ...state,
+    setValues({
+      ...values,
       text: value,
     });
   };

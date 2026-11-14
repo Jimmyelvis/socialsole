@@ -6,14 +6,15 @@ import React from "react";
 import classnames from "classnames";
 import PropTypes from "prop-types";
 
-const SelectListGroup = ({ name, value, error, info, onChange, options }) => {
+// `ariaLabel` (optional) names selects that have no visible <label>; `className` adds a wrapper class for scoped styling.
+const SelectListGroup = ({ name, value, error, info, onChange, options, ariaLabel, className }) => {
   const selectOptions = options.map(option => (
     <option key={option.label} value={option.value}>
       {option.label}
     </option>
   ));
   return (
-    <div className="form-group">
+    <div className={classnames("form-group", className)}>
       <select
         className={classnames("form-control form-control-lg", {
           "is-invalid": error
@@ -21,6 +22,7 @@ const SelectListGroup = ({ name, value, error, info, onChange, options }) => {
         name={name}
         value={value}
         onChange={onChange}
+        aria-label={ariaLabel}
       >
         {selectOptions}
       </select>
@@ -36,7 +38,9 @@ SelectListGroup.propTypes = {
   info: PropTypes.string,
   error: PropTypes.string,
   onChange: PropTypes.func.isRequired,
-  options: PropTypes.array.isRequired
+  options: PropTypes.array.isRequired,
+  ariaLabel: PropTypes.string,
+  className: PropTypes.string
 };
 
 export default SelectListGroup;

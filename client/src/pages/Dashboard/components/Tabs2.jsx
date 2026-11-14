@@ -1,118 +1,115 @@
-import React, { useState, useEffect } from "react";
-import { Panel } from "components/ui/Panel";
-import { Link } from "react-router-dom";
-import { ReactComponent as ExtraMenu } from "assets/img/extra-menu-items.svg";
-import { useWindowContext } from "context/windowContext";
+import React from "react";
+import { Button } from "components/ui/buttons";
+import createEditIcon from "assets/img/icons/icon-create-edit.svg";
+import sneakerIcon from "assets/img/icons/icon-sneaker.svg";
+import createListIcon from "assets/img/icons/icon=create-list.svg";
+import userIcon from "assets/img/icons/icon-user.svg";
+import articleIcon from "assets/img/icons/icon-article.svg";
 
-export const Dashboardtabs = ({ setCurrentView }) => {
+/** Icon + label used inside every quick-action button. The icon is decorative, the label names the action. */
+const ActionContent = ({ icon, label }) => (
+  <>
+    <img
+      src={icon}
+      alt=""
+      aria-hidden="true"
+    />
+    {label}
+  </>
+);
 
-  const [activeLink, setActiveLink] = useState("Timeline");
-
-  const originalSet = [
-    {
-      name: "Create Post",
-      link: "/createpost",
-      className: "btn-lightblue",
-    },
-    {
-      name: "Create Sneaker",
-      link: "/addsneaker",
-      className: "btn-lightblue",
-    },
-    {
-      name: "Create Article",
-      link: "/createarticle",
-      className: "btn-lightblue",
-    },
-
-    {
-      name: "Edit Profile",
-      link: "/edit-profile",
-      className: "btn-darkblue",
-    },
-    {
-      name: "View Notifications",
-      className: "btn-darkblue",
-      // onClick: () => {
-      //   setCurrentView("view-notifications");
-      //   setActiveLink("View Notifications")
-      // },
-    },
-  ];
-
-  const nextSet = [
-    {
-      name: "Timeline",
-      onClick: () => {
-        setCurrentView("timeline");
-        setActiveLink("Timeline");
-      },
-    },
-    {
-      name: "Your Comments",
-      onClick: () => {
-        setCurrentView("your-comments");
-        setActiveLink("Your Comments");
-      },
-    },
-    {
-      name: "You Liked",
-      onClick: () => {
-        setCurrentView("you-liked");
-        setActiveLink("You Liked");
-      },
-    },
-    {
-      name: "Saved Content",
-      onClick: () => {
-        setCurrentView("saved-content");
-        setActiveLink("Saved Content");
-      },
-    },
-  ];
-
- 
-
-
-  const getActiveLink = (link) => {
-    return activeLink === link ? "active" : "";
-  };
-
+/**
+ * Quick-action row under the profile summary.
+ *
+ * Buttons that go to another page use Button's `to` prop (rendered as a router
+ * link); the others switch the dashboard tab through `setCurrentView`.
+ *
+ * @param {object} user logged-in user; used for the author/admin-only "Create Article" action
+ * @param {(view: string) => void} setCurrentView switches the dashboard view (keys are defined in DashBoardView)
+ */
+export const Dashboardtabs = ({ user, onShowView, setCurrentView }) => {
+  // Same rule as AuthorRoute, which guards /createarticle: only authors and admins can write articles.
+  const canCreateArticle = Boolean(user && (user.role === "author" || user.role === "admin"));
 
   return (
-    <ul className="dashboard-tabs">
-      {originalSet.map((item, index) => {
-        if (item.link) {
-          return (
-            <li
-              className={`link 
-              ${item.className}
-              ${getActiveLink(item.name)}`}
-              key={index}
-            >
-              <Link
-                to={item.link}
-                key={index}
-              >
-                {item.name}
-              </Link>
-            </li>
-          );
-        } else {
-          return (
-            <li
-              className={`link 
-                ${item.className}
-                ${getActiveLink(item.name)}`}
-              key={index}
-              onClick={item.onClick}
-            >
-              {item.name}
-              {item.icon}
-            </li>
-          );
-        }
-      })}
-    </ul>
+    <div
+      className="dashboard-actions"
+      role="group"
+      aria-label="Quick actions"
+    >
+      <Button
+        primary
+        rounded
+        // to="/createpost"
+        onClick={() => setCurrentView("create-post")}
+      >
+        <ActionContent
+          icon={createEditIcon}
+          label="Create Post"
+        />
+      </Button>
+
+      <Button
+        primary
+        rounded
+        // to="/addsneaker"
+        onClick={() => setCurrentView("create-sneaker")}
+      >
+        <ActionContent
+          icon={sneakerIcon}
+          label="Add Sneaker"
+        />
+      </Button>
+
+      {/* Lists are created from the Saved Lists tab, which already has the create-list form. */}
+      <Button
+        primary
+        rounded
+        type="button"
+        onClick={() => setCurrentView("create-list")}
+      >
+        <ActionContent
+          icon={createListIcon}
+          label="Create List"
+        />
+      </Button>
+
+      {canCreateArticle && (
+        <Button
+          primary
+          rounded
+          // to="/createarticle"
+          onClick={() => setCurrentView("create-article")}
+        >
+          <ActionContent
+            icon={articleIcon}
+            label="Create Article"
+          />
+        </Button>
+      )}
+
+      <Button
+        primaryDarker
+        rounded
+        to="/edit-profile"
+      >
+        <ActionContent
+          icon={userIcon}
+          label="Edit Profile"
+        />
+      </Button>
+
+      <Button
+        primaryDarker
+        rounded
+        type="button"
+        onClick={() => setCurrentView("notifications")}
+      >
+        <ActionContent
+          icon={createEditIcon}
+          label="View Notifications"
+        />
+      </Button>
+    </div>
   );
 };

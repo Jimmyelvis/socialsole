@@ -4,6 +4,10 @@ import { YourComments } from './Yourcomments'
 import { LikedContent } from '../LikedContent'
 import { SavedContent } from './SavedContent'
 import { Notifications } from './Notifications'
+import { Create_Post } from './Create/post'
+import { Createarticle } from './Create/article'
+import { Createsneaker } from './Create/sneaker'
+
 
 /**
  *  The parent container (Dashboard Home) will hold the view state
@@ -17,18 +21,21 @@ import { Notifications } from './Notifications'
  * The currentView state will be passed to the DashboardView component,
  * this component will use a switch statement to determine which view
  * should be rendered.
+ *
+ * The timeline controls (`filters`) and the timeline request state
+ * (`timelineStatus`) are owned by the parent and only used by the timeline view.
  */
 
 
 
-export const DashboardView = ({ currentView, profile, loading, user }) => {
+export const DashboardView = ({ currentView, profile, loading, user, filters, timelineStatus, onResetFilters }) => {
 
 
   const getView = () => {
 
     switch (currentView) {
       case "timeline":
-        return <TimeLine profile={profile} loading={loading} user={user} />
+        return <TimeLine profile={profile} loading={loading} user={user} filters={filters} status={timelineStatus} onResetFilters={onResetFilters} />
       case "your-comments":
         return <YourComments profile={profile} loading={loading} user={user} />
       case "liked-content":
@@ -37,6 +44,12 @@ export const DashboardView = ({ currentView, profile, loading, user }) => {
         return <SavedContent />
       case "notifications":
         return <Notifications />
+      case "create-post":
+        return <Create_Post />
+      case "create-article":
+        return <Createarticle />
+      case "create-sneaker":
+        return <Createsneaker />
       default:
         return <TimeLine />
     }

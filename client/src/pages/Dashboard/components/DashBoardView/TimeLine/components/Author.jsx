@@ -3,6 +3,13 @@ import { Avatar } from 'components/ui/avatar'
 import dayjs from 'dayjs'
 import relativeTime from 'dayjs/plugin/relativeTime';
 
+// Registers the plugin that adds .fromNow(); done once here instead of during render.
+dayjs.extend(relativeTime);
+
+/**
+ * Author line of a timeline card: avatar, the entry's title (post/article
+ * headline or sneaker model) and "name - time ago".
+ */
 export const Author = ({ user, model, type, headline, date }) => {
   return (
     <div className='author'>
@@ -21,20 +28,19 @@ export const Author = ({ user, model, type, headline, date }) => {
           }
         </h3>
 
-        <h3 className="heading-3 name-date">
+        {/* Not a heading: it is a byline. The heading-3 class is kept so existing card styles still apply. */}
+        <p className="heading-3 name-date">
 
           <span className="name">
             {user && user.name}
           </span>
        
-          <span className="mx-1">  </span>
+          <span className="separator"> - </span>
 
           <span className="date">
-            {dayjs.extend(relativeTime)}
             {dayjs(date).fromNow()}
-
           </span>
-        </h3>
+        </p>
       </div>
     </div>
   )
