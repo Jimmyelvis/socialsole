@@ -98,6 +98,7 @@ const Dashboard = ({ getCurrentProfile, deleteAccount, getFriends, getTimeline, 
 
   // Widgets sit beside the feed only on the timeline tab; the other tabs use the full width.
   const showSidebar = hasProfile && currentView === "timeline";
+  const isDashboardTab = ["timeline", "your-comments", "liked-content", "saved-content"].includes(currentView);
 
   /* The banner photo is the profile's own photo; the bundled gradient is used until one is uploaded. */
   const bannerImage = (profile && profile.profilephoto) || bannerFallback;
@@ -151,14 +152,15 @@ const Dashboard = ({ getCurrentProfile, deleteAccount, getFriends, getTimeline, 
                 <section
                   className="dashboard-feed"
                   id="dashboard-feed"
-                  role="tabpanel"
-                  // The notifications view is not a tab, so it is named directly instead of by a tab.
-                  aria-labelledby={currentView === "notifications" ? undefined : `dashboard-tab-${currentView}`}
-                  aria-label={currentView === "notifications" ? "Notifications" : undefined}
+                  role={isDashboardTab ? "tabpanel" : "region"}
+                  // Creation and notifications views do not have corresponding dashboard tabs.
+                  aria-labelledby={isDashboardTab ? `dashboard-tab-${currentView}` : undefined}
+                  aria-label={isDashboardTab ? undefined : currentView.replace(/-/g, " ")}
                   ref={feedRef}
                 >
                   <DashboardView
                     currentView={currentView}
+                    onShowView={setCurrentView}
                     profile={profile}
                     loading={loading}
                     user={user}

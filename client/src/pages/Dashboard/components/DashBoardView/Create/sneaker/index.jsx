@@ -1,7 +1,9 @@
 import React from 'react'
+import { Add_Sneaker } from 'pages/Sneakers/views/Add_Sneaker'
 
-export const Createsneaker = () => {
+/** Use the existing sneaker creation container within the dashboard shell. */
+export const Createsneaker = ({ onCancel }) => {
   return (
-    <div>Createsneaker</div>
+    <Add_Sneaker dashboard onCancel={onCancel} />
   )
 }

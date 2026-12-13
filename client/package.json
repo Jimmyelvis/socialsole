@@ -27,6 +27,7 @@
     "uuid": "^8.3.0"
   },
   "devDependencies": {
+    "@locator/babel-jsx": "^2.0.0",
     "autoprefixer": "^10.4.13",
     "postcss": "^8.4.20",
     "sass": "^1.50.1",

@@ -19,22 +19,26 @@ import {
 export const addSneaker = (sneakerData,history) => dispatch => {
   dispatch(clearErrors());
 
-  axios    
+  return axios
   .post('/api/sneakers', sneakerData)
-  .then(res =>
+  .then(res => {
     dispatch({
       type: ADD_SNEAKER,
       payload: res.data
-    },
-      history.push(`/sneaker/${res.data._id}`)
-    )
-  )
-  .catch(err =>
+    });
+    // Support both React Router's navigate function and older history callers.
+    const destination = `/sneaker/${res.data._id}`;
+    if (typeof history === 'function') history(destination);
+    else if (history && history.push) history.push(destination);
+    return res.data;
+  })
+  .catch(err => {
     dispatch({
       type: GET_ERRORS,
-      payload: err.response.data
-    })
-  );
+      payload: (err.response && err.response.data) || { general: 'Unable to add this sneaker. Please try again.' }
+    });
+    return null;
+  });
 }
 
 // Get Sneakers

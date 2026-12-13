@@ -17,9 +17,11 @@ export const Button = ({
   success,
   warning,
   danger,
+  gold,
   outline,
   rounded,
   to,
+  icon,
   ...rest
 }) => {
   const classes = className(
@@ -27,8 +29,10 @@ export const Button = ({
     {
       'btn-lightblue': primary,
       'btn-darkblue': primaryDarker,
+      'btn-gold': gold,
       'border-red-500 bg-red-500 text-white': danger,
       'btn-rounded': rounded,
+      'btn-icon': icon,
     },
     rest.className
   );
@@ -43,6 +47,7 @@ export const Button = ({
 
   return (
     <button {...rest} className={classes}>
+      {icon && <img src={icon} alt="Button Icon" />}
       {children}
     </button>
   );

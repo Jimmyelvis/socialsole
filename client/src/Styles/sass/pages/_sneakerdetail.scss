@@ -581,8 +581,8 @@
 
       .sneaker-spec-icon {
         display: inline-block;
-        width: 1.4rem;
-        height: 1.4rem;
+        width: 2.4rem;
+        height: 2.4rem;
         margin-right: 0.6rem;
         vertical-align: -0.2rem;
       }
@@ -770,39 +770,70 @@
   .sneaker-community__actions .actions,
   .sneaker-story__actions .actions {
     position: static;
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, 16rem) 1fr;
     align-items: center;
-    gap: 1.4rem;
-    width: auto;
+    width: 100%;
 
-    .likes,
-    .unlikes,
-    .commentsnumber,
-    .icon-bookmark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 4.4rem;
-      min-height: 4.4rem;
-      margin: 0;
-      padding: 0.8rem 1.2rem;
-      border-radius: 0.8rem;
-      background: $dashboard;
-      cursor: pointer;
-    }
+      .likes,
+        .commentsnumber,
+        .unlikes {
+          display: flex;
+          align-items: center;
+          gap: 0.8rem;
+        }
 
-    .heading-3 {
-      margin: 0 0 0 0.8rem;
-      color: $midnightblue;
-      font-size: 1.7rem;
-    }
+        .btn-action {
+          border-radius: 99rem;
+          padding: 1rem 2.5rem;
 
-    .thumbs,
-    .bubbles,
-    .icon-bookmark {
-      width: 2rem;
-      height: 2rem;
-    }
+          .action-label {
+            color: $white;
+            font-size: 2rem;
+          }
+
+        }
+
+        .btn-icon {
+          color: $white;
+
+          img {
+            width: 2.3rem;
+            height: 2.3rem;
+          }
+        }
+
+        .bookmark {
+          justify-self: end;
+        }
+
+    // .likes,
+    // .unlikes,
+    // .commentsnumber,
+    // .icon-bookmark {
+    //   display: inline-flex;
+    //   align-items: center;
+    //   justify-content: center;
+    //   min-width: 4.4rem;
+    //   min-height: 4.4rem;
+    //   margin: 0;
+    //   padding: 0.8rem 1.2rem;
+    //   border-radius: 0.8rem;
+    //   cursor: pointer;
+    // }
+
+    // .heading-3 {
+    //   margin: 0 0 0 0.8rem;
+    //   color: $midnightblue;
+    //   font-size: 1.7rem;
+    // }
+
+    // .thumbs,
+    // .bubbles,
+    // .icon-bookmark {
+    //   width: 2rem;
+    //   height: 2rem;
+    // }
   }
 
   &>.sneaker-gallery {
@@ -959,16 +990,30 @@
     }
   }
 
-  .sneaker-story .tags {
+  .sneaker-detail-tags {
     position: static;
     width: 100%;
-    margin: 2.4rem 0 1.6rem;
+    margin: 2.4rem 0 3.6rem;
 
-    ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
+     .tags {
+        position: static;
+        display: block;
+        margin: 0;
+
+        ul {
+          justify-content: flex-start;
+          gap: 0.8rem;
+        }
+
+        li {
+          padding: 0.7rem 1.2rem;
+          border-radius: 2rem;
+          background: linear-gradient(to bottom, lighten($color: $midnightblue, $amount: 25%) 0%, $midnightblue 100%);
+          color: $white;
+          font-family: $font-primary;
+          font-size: 1.4rem;
+        }
+      }
   }
 
   .sneaker-story__actions {
@@ -1086,7 +1131,7 @@
   &>.sneaker-related-posts,
   &>.sneaker-owner-collection {
     min-width: 0;
-    margin-top: 1.2rem;
+    margin-top: 7.2rem;
   }
 
   .sneaker-post-grid,

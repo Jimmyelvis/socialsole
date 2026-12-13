@@ -53,6 +53,7 @@ const TextFieldGroup = ({
         disabled={disabled}
         name={name}
         aria-label={ariaLabel}
+        {...rest}
       />
     </div>
     );
@@ -70,6 +71,7 @@ const TextFieldGroup = ({
           disabled={disabled}
           name={name}
           aria-label={ariaLabel}
+            {...rest}
       />
       </div>
     );

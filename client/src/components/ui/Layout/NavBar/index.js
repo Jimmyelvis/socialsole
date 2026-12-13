@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { matchPath } from "react-router-dom";
 import { Link, useLocation } from "react-router-dom";
 import { connect } from "react-redux";
 import { loginUser, logoutUser, registerUser } from "actions/authActions";
@@ -37,8 +38,7 @@ const Navbar = ({ auth, errors, loginUser, logoutUser, registerUser, clearCurren
   const location = useLocation();
   const isClearBg = (() => {
     return location.pathname === "/" || location.pathname === "/allsneakers" || location.pathname === "/allposts"
-    || location.pathname === "/profiles"  || location.pathname === "/dashboard"
-    ;
+    || location.pathname === "/profiles"  || location.pathname === "/dashboard" || Boolean(matchPath("/sneaker/:id", location.pathname));
   })();
 
   const [scrolled, setScrolled] = useState(false);

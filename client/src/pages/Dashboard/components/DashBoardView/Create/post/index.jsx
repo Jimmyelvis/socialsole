@@ -1,12 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { connect } from "react-redux";
-import { useParams, useNavigate } from "react-router-dom";
-import TextAreaFieldGroup from "components/ui/Forms/TextAreaFieldGroup";
-import TextFieldGroup from "components/ui/Forms/TextFieldGroup";
+import { useNavigate } from "react-router-dom";
 import { addPost } from "actions/postActions";
 import { getCurrentProfile } from "actions/profileActions";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
 import { Widgetsetting } from "components/common/Cloudinary";
 import { Form } from "./components/Form";
 import { useDocumentTitle } from "hooks/useDocumentTitle";
@@ -23,8 +19,8 @@ const CreatePost = ({
   addPost,
   auth,
   errors,
-  post,
   profile: { profile },
+  onCancel,
 }) => {
   const navigate = useNavigate();
   const [values, setValues] = useState({
@@ -32,9 +28,11 @@ const CreatePost = ({
     headline: "",
     text: "",
     tags: "",
+    imageInfo: null,
   });
+  const [uploadError, setUploadError] = useState("");
 
-  const { headerimage, headline, text, tags } = values;
+  const { headerimage, headline, text, tags, imageInfo } = values;
 
   useDocumentTitle("Create A New Post");
 
@@ -42,6 +40,7 @@ const CreatePost = ({
     getCurrentProfile();
   }, []);
 
+  /** Submit the existing API payload; validation errors are returned through Redux. */
   const onSubmit = (e) => {
     e.preventDefault();
 
@@ -59,47 +58,57 @@ const CreatePost = ({
     addPost(newPost, navigate);
   };
 
-  /*
-    This function (fileselectedhandler) uses the cloudinary widget to 
-    upload an image to the cloudinary server, if the upload
-    is successful it returns a results object. In that object
-    we pull out the url to the uploaded image. And set that url 
-    in the state. Once all the fields are complete it is then sent
-    to the back end with all the other data entered
-  */
-
+  /** Keep the existing image on cancellation or failure, and retain only returned metadata. */
   const fileselectedhandler = (e) => {
     e.preventDefault();
+    setUploadError("");
+
+    if (!window.cloudinary || !window.cloudinary.openUploadWidget) {
+      setUploadError("Image upload is currently unavailable. Please try again later.");
+      return;
+    }
 
     window.cloudinary.openUploadWidget(Widgetsetting(), (error, result) => {
+      if (error) {
+        setUploadError("Image upload failed. Please try again.");
+        return;
+      }
       if (result && result.event === "success") {
-        setValues({
-          ...values,
-          headerimage: result.info.url,
-        });
+        if (!result.info || !result.info.url) {
+          setUploadError("Image upload did not return an image URL. Please try again.");
+          return;
+        }
+        const { url, original_filename, format, bytes, width, height } = result.info;
+        // A late upload must not overwrite edits made while the widget was open.
+        setValues((current) => ({
+          ...current,
+          headerimage: url,
+          imageInfo: { original_filename, format, bytes, width, height },
+        }));
       }
     });
   };
 
-  const onChange = (e) => {
-    setValues({
-      ...values,
-      [e.target.name]: e.target.value,
-    });
+  /** Clear the form selection only; the Cloudinary asset is not deleted. */
+  const removeImage = () => {
+    setValues((current) => ({ ...current, headerimage: "", imageInfo: null }));
+    setUploadError("");
   };
 
+  /** Update the existing headline and comma-separated tags fields. */
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setValues((current) => ({ ...current, [name]: value }));
+  };
+
+  /** ReactQuill supplies HTML directly rather than an input event. */
   const handleChange = (value) => {
-    setValues({
-      ...values,
-      text: value,
-    });
+    setValues((current) => ({ ...current, text: value }));
   };
 
   if (!profile) {
     return null;
   }
-
-  let postContent;
 
   return (
     <React.Fragment>
@@ -113,6 +122,11 @@ const CreatePost = ({
         text={text}
         tags={tags}
         title="Create a Post"
+        errors={errors}
+        imageInfo={imageInfo}
+        uploadError={uploadError}
+        onRemoveImage={removeImage}
+        onCancel={onCancel}
       />
     </React.Fragment>
   );
@@ -121,7 +135,6 @@ const CreatePost = ({
 const mapStateToProps = (state) => ({
   auth: state.auth,
   errors: state.errors,
-  post: state.post,
   profile: state.profile,
 });
 

@@ -28,7 +28,7 @@ import { Createsneaker } from './Create/sneaker'
 
 
 
-export const DashboardView = ({ currentView, profile, loading, user, filters, timelineStatus, onResetFilters }) => {
+export const DashboardView = ({ currentView, profile, loading, user, filters, timelineStatus, onResetFilters, onShowView }) => {
 
 
   const getView = () => {
@@ -45,11 +45,11 @@ export const DashboardView = ({ currentView, profile, loading, user, filters, ti
       case "notifications":
         return <Notifications />
       case "create-post":
-        return <Create_Post />
+        return <Create_Post onCancel={() => onShowView("timeline")} />
       case "create-article":
         return <Createarticle />
       case "create-sneaker":
-        return <Createsneaker />
+        return <Createsneaker onCancel={() => onShowView("timeline")} />
       default:
         return <TimeLine />
     }

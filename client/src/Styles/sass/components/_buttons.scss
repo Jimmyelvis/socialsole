@@ -66,11 +66,39 @@
     }
   }
 
+  &-gold {
+    background: linear-gradient(to bottom, rgba(255, 217, 159, 1) 0%, rgba(255, 187, 85, 1) 100%);
+    padding: 0.9rem 3rem;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    box-shadow: 1px 16px 40px 0px rgb(255 153 0 / 25%);
+    border: 1px solid rgb(255 255 255 / 56%);
+    color: $white;
+
+    a {
+      color: $white;
+      font-size: 2rem;
+      font-family: $font-display;
+    }
+  }
+
   &-ghost {
     background: linear-gradient(0deg, hsl(213, 43%, 93%) 0%, #f0f2f6 80%);
 
     a {
       color: $alternateblue;
+    }
+  }
+
+  &-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // padding: 1rem 1.5rem;
+    gap: 1rem;
+
+    img {
+      // margin-right: 0.5rem;
     }
   }
 
